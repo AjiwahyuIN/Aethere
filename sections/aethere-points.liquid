@@ -1,0 +1,137 @@
+{%- style -%}
+  #AetherePoints-{{ section.id }} {
+    border-bottom: 0.8px solid #999;
+    border-top: 0.8px solid #999;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat({{ section.blocks.size }}, minmax(0, 1fr));
+    padding: 0 14px;
+  }
+
+  #AetherePoints-{{ section.id }} .aethere-points__item {
+    align-items: flex-start;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    min-height: 75px;
+    padding: 14px 14px 14px 0;
+  }
+
+  #AetherePoints-{{ section.id }} .aethere-points__item:not(:last-child) {
+    border-right: 0.8px solid #999;
+  }
+
+  #AetherePoints-{{ section.id }} .aethere-points__text {
+    color: #000;
+    font-family: var(--font-body-family);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: var(--font-body-weight);
+    letter-spacing: -0.64px;
+    line-height: 1.48;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  #AetherePoints-{{ section.id }} .aethere-points__icon {
+    display: block;
+    flex: 0 0 18px;
+    height: 18px;
+    width: 18px;
+  }
+
+  @media screen and (max-width: 989px) {
+    #AetherePoints-{{ section.id }} {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+    }
+
+    #AetherePoints-{{ section.id }} .aethere-points__item {
+      flex: 0 0 min(78vw, 290px);
+      scroll-snap-align: start;
+    }
+  }
+{%- endstyle -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    id="AetherePoints-{{ section.id }}"
+    class="aethere-points"
+    role="region"
+    aria-label="{{ section.settings.accessibility_label | escape }}"
+    tabindex="0"
+  >
+    {%- for block in section.blocks -%}
+      <article class="aethere-points__item" {{ block.shopify_attributes }}>
+        <p class="aethere-points__text">{{ block.settings.text | escape | newline_to_br }}</p>
+        <img
+          class="aethere-points__icon"
+          src="{{ 'icon-aethere-point.svg' | asset_url }}"
+          alt=""
+          width="18"
+          height="18"
+          aria-hidden="true"
+        >
+      </article>
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Aethere points",
+  "tag": "section",
+  "class": "aethere-points-section",
+  "max_blocks": 5,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "Our commitments and offers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Thoughtful skincare,\nmindful packaging"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aethere points",
+      "blocks": [
+        {
+          "type": "point"
+        },
+        {
+          "type": "point"
+        },
+        {
+          "type": "point"
+        },
+        {
+          "type": "point"
+        },
+        {
+          "type": "point"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

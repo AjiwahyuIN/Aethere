@@ -1,0 +1,21 @@
+{% doc %}
+  Renders the Aethere cart icon and live item-count label.
+
+  @example
+  {% render 'aethere-cart-icon' %}
+{% enddoc %}
+
+<span class="aethere-cart__icon" aria-hidden="true">
+  <img src="{{ 'icon-aethere-bag.svg' | asset_url }}" alt="" width="24" height="24">
+  {%- unless cart == empty -%}
+    <img
+      class="aethere-cart__status"
+      src="{{ 'icon-aethere-cart-dot.svg' | asset_url }}"
+      alt=""
+      width="9"
+      height="9"
+    >
+  {%- endunless -%}
+</span>
+<span class="aethere-cart__label" aria-hidden="true">{{ 'templates.cart.cart' | t }} ({{ cart.item_count }})</span>
+<span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>

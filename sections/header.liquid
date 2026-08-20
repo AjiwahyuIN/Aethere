@@ -122,6 +122,177 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  .header-wrapper.aethere-header-wrapper {
+    border: 0.8px solid #999;
+  }
+
+  .aethere-header.header {
+    display: grid;
+    grid-template-areas: 'navigation heading icons';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    min-height: 59px;
+    max-width: none;
+    padding: 9px 10px;
+  }
+
+  .aethere-header header-drawer {
+    display: block;
+    grid-area: navigation;
+    justify-self: start;
+    margin: 0;
+  }
+
+  .aethere-header .menu-drawer-container {
+    display: flex;
+  }
+
+  .aethere-header .header__icon--menu {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+    height: 40px;
+    width: auto;
+  }
+
+  .aethere-header .header__icon--menu > span:first-child {
+    display: flex;
+    flex: 0 0 24px;
+    height: 24px;
+    position: relative;
+    width: 24px;
+  }
+
+  .aethere-header .header__icon--menu .aethere-menu-icon,
+  .aethere-header .header__icon--menu .icon-close {
+    height: 24px;
+    inset: 0;
+    position: absolute;
+    width: 24px;
+  }
+
+  .aethere-header details[open] > .header__icon--menu .aethere-menu-icon {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .aethere-menu-label,
+  .aethere-cart__label {
+    color: #000;
+    font-family: var(--font-body-family);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: var(--font-body-weight);
+    letter-spacing: -0.64px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .aethere-header .header__heading,
+  .aethere-header .header__heading-link {
+    grid-area: heading;
+    justify-self: center;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .aethere-header .header__heading-logo-wrapper {
+    display: flex;
+  }
+
+  .aethere-header .header__heading-logo {
+    max-height: 32px;
+    width: auto;
+  }
+
+  .aethere-wordmark {
+    color: #000;
+    display: inline-flex;
+    font-family: var(--font-body-family);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: var(--font-body-weight);
+    letter-spacing: -0.96px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .aethere-wordmark em {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .aethere-header .header__inline-menu,
+  .aethere-header .header__icons > .shopify-app-block {
+    display: none;
+  }
+
+  .aethere-header .header__icons {
+    align-items: center;
+    display: flex;
+    grid-area: icons;
+    justify-self: end;
+    padding: 0;
+  }
+
+  .aethere-header .header__icon--cart {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+    height: 40px;
+    margin: 0;
+    width: auto;
+  }
+
+  .aethere-cart__icon {
+    display: block;
+    flex: 0 0 24px;
+    height: 24px;
+    position: relative;
+    width: 24px;
+  }
+
+  .aethere-cart__icon > img:first-child {
+    display: block;
+    height: 24px;
+    width: 24px;
+  }
+
+  .aethere-cart__status {
+    height: 9px;
+    left: 16px;
+    position: absolute;
+    top: 4px;
+    width: 9px;
+  }
+
+  .aethere-menu-drawer__actions {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    padding: 1rem 1.8rem;
+  }
+
+  .aethere-menu-drawer__actions .header__search,
+  .aethere-menu-drawer__actions shopify-account {
+    display: block;
+  }
+
+  @media screen and (max-width: 480px) {
+    .aethere-menu-label,
+    .aethere-cart__label {
+      font-size: 13px;
+      letter-spacing: -0.52px;
+    }
+
+    .aethere-header.header {
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+  }
 {%- endstyle -%}
 
 <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
@@ -146,7 +317,7 @@
   {% if header_tag == 'sticky-header' %}
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
-  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
+  class="header-wrapper aethere-header-wrapper color-{{ section.settings.color_scheme }} gradient"
 >
   {%- liquid
     assign social_links = false
@@ -164,19 +335,10 @@
       assign language_selector = true
     endif
   -%}
-  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
+  <header class="header aethere-header page-width drawer-menu{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
     {%- liquid
-      assign render_search_left = false
-      if section.settings.logo_position == 'top-center' or section.settings.menu == blank or shop.customer_accounts_enabled
-        assign render_search_left = true
-      endif
-
       if section.settings.menu != blank
-        render 'header-drawer', show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links
-      endif
-
-      if render_search_left
-        render 'header-search', input_id: 'Search-In-Modal-1'
+        render 'header-drawer', menu: section.settings.menu, menu_color_scheme: section.settings.menu_color_scheme, show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links
       endif
     -%}
 
@@ -205,7 +367,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          {%- render 'aethere-wordmark', primary: section.settings.wordmark_primary, accent: section.settings.wordmark_accent -%}
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -248,7 +410,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          {%- render 'aethere-wordmark', primary: section.settings.wordmark_primary, accent: section.settings.wordmark_accent -%}
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -256,42 +418,7 @@
       {%- endif -%}
     {%- endif -%}
 
-    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
-      <div class="desktop-localization-wrapper">
-        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
-          <localization-form class="small-hide medium-hide" data-prevent-hide>
-            {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
-              <div>
-                <h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
-                {%- render 'country-localization', localPosition: 'HeaderCountry' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {% endif %}
-
-        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-          <localization-form class="small-hide medium-hide" data-prevent-hide>
-            {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
-              <div>
-                <h2 class="visually-hidden" id="HeaderLanguageLabel">{{ 'localization.language_label' | t }}</h2>
-                {%- render 'language-localization', localPosition: 'HeaderLanguage' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {%- endif -%}
-      </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
-
-      {%- if shop.customer_accounts_enabled -%}
-        <shopify-account
-          menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
-          class="header__icon header__icon--account link focus-inset"
-        >
-          <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-          <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
-        </shopify-account>
-      {%- endif -%}
-
+    <div class="header__icons">
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when '@app' -%}
@@ -300,20 +427,7 @@
       {%- endfor -%}
 
       <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
-        {% if cart == empty %}
-          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
-        {% else %}
-          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-        {% endif %}
-        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
-        {%- if cart != empty -%}
-          <div class="cart-count-bubble">
-            {%- if cart.item_count < 100 -%}
-              <span aria-hidden="true">{{ cart.item_count }}</span>
-            {%- endif -%}
-            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
-          </div>
-        {%- endif -%}
+        {%- render 'aethere-cart-icon' -%}
       </a>
     </div>
   </header>
@@ -544,6 +658,18 @@
       ],
       "default": "center",
       "label": "t:sections.header.settings.mobile_logo_position.label"
+    },
+    {
+      "type": "text",
+      "id": "wordmark_primary",
+      "label": "Wordmark primary text",
+      "default": "Aeth"
+    },
+    {
+      "type": "text",
+      "id": "wordmark_accent",
+      "label": "Wordmark italic text",
+      "default": "eré"
     },
     {
       "type": "link_list",

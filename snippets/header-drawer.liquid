@@ -4,28 +4,37 @@
   @param {boolean} [show_country_selector] - Whether to render the country selector in the drawer.
   @param {boolean} [show_language_selector] - Whether to render the language selector in the drawer.
   @param {boolean} [show_social_links] - Whether to render social links list in the drawer.
+  @param {linklist} menu - Menu to render in the drawer.
+  @param {string} menu_color_scheme - Color scheme for the drawer.
 
   @example
   {% render 'header-drawer', show_language_selector: true %}
 {% enddoc %}
 
-<header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
+<header-drawer data-breakpoint="desktop">
   <details id="Details-menu-drawer-container" class="menu-drawer-container">
     <summary
       class="header__icon header__icon--menu header__icon--summary link focus-inset"
       aria-label="{{ 'sections.header.menu' | t }}"
     >
       <span>
-        {{- 'icon-hamburger.svg' | inline_asset_content -}}
+        <img
+          class="aethere-menu-icon"
+          src="{{ 'icon-aethere-menu.svg' | asset_url }}"
+          alt=""
+          width="24"
+          height="24"
+        >
         {{- 'icon-close.svg' | inline_asset_content -}}
       </span>
+      <span class="aethere-menu-label" aria-hidden="true">{{ 'sections.header.menu' | t }}</span>
     </summary>
-    <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
+    <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
-              {%- for link in section.settings.menu.links -%}
+              {%- for link in menu.links -%}
                 <li>
                   {%- if link.links != blank -%}
                     <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
@@ -140,6 +149,20 @@
             </ul>
           </nav>
           <div class="menu-drawer__utility-links">
+            <div class="aethere-menu-drawer__actions">
+              {% render 'header-search', input_id: 'Search-In-Drawer' %}
+              {%- if shop.customer_accounts_enabled -%}
+                <shopify-account
+                  menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
+                  class="header__icon header__icon--account link focus-inset"
+                >
+                  <span slot="signed-out-avatar" class="svg-wrapper">
+                    {{- 'icon-account.svg' | inline_asset_content -}}
+                  </span>
+                  <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
+                </shopify-account>
+              {%- endif -%}
+            </div>
             {%- if show_country_selector or show_language_selector -%}
               <div class="menu-drawer__localization header-localization">
                 {%- if show_country_selector -%}

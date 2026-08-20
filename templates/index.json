@@ -1,42 +1,60 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "aethere_hero": {
+      "type": "aethere-hero",
+      "settings": {
+        "overlay_opacity": 8,
+        "heading_prefix": "Clean",
+        "heading_emphasis_1": "skin —",
+        "heading_middle": "starts",
+        "heading_emphasis_2": "here.",
+        "scroll_label": "Scroll down",
+        "scroll_target": "#shopify-section-aethere_points"
+      }
+    },
+    "aethere_points": {
+      "type": "aethere-points",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "point_1": {
+          "type": "point",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "text": "Thoughtful skincare,\nmindful packaging"
           }
         },
-        "button": {
-          "type": "buttons",
+        "point_2": {
+          "type": "point",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "text": "Skin stress? Our Bare Mist\nis your daily reset"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "text": "Get 10% off your first\norder instantly"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "text": "Enjoy free shipping on\nall order over IDR 250,000"
+          }
+        },
+        "point_5": {
+          "type": "point",
+          "settings": {
+            "text": "Believe skincare should\nbe kind to your skin"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "point_5"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "accessibility_label": "Our commitments and offers"
       }
     },
     "featured_collection": {
@@ -69,7 +87,8 @@
     }
   },
   "order": [
-    "image_banner",
+    "aethere_hero",
+    "aethere_points",
     "featured_collection"
   ]
 }
