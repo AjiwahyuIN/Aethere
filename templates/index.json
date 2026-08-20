@@ -57,8 +57,221 @@
         "accessibility_label": "Our commitments and offers"
       }
     },
+    "aethere_about": {
+      "type": "aethere-about",
+      "settings": {
+        "index": "(01)",
+        "eyebrow_prefix": "ABOUT",
+        "eyebrow_emphasis": "US",
+        "heading_prefix": "Because your",
+        "heading_emphasis_1": "skin deserves care",
+        "heading_suffix": "that’s",
+        "heading_emphasis_2": "effortless, effective,",
+        "heading_connector": "and",
+        "heading_emphasis_3": "made with intention.",
+        "image_alt": "Aethere skincare products",
+        "caption_prefix": "Aeth",
+        "caption_emphasis": "eré",
+        "caption_suffix": " Product",
+        "image_copyright": "©2025",
+        "description": "Aetheré believe that beauty should feel effortless. Our products are designed with intention—minimal ingredients, maximum benefits. No chemicals, no unnecessary steps. Just clean, aesthetic skincare made for your everyday rituals.",
+        "link_label": "Read more About Us",
+        "link_url": ""
+      }
+    },
+    "aethere_products": {
+      "type": "aethere-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "category": "Toner",
+            "best_seller": false,
+            "fallback_title": "Yellow <em>Signal Booster</em>",
+            "fallback_price": "$20",
+            "fallback_description": "Brightens and boosts glow."
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "category": "Serum",
+            "best_seller": true,
+            "fallback_title": "Melagen <em>Ampoule</em>",
+            "fallback_price": "$22",
+            "fallback_description": "Fades dark spots & evens tone."
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "category": "Moisturizer",
+            "best_seller": false,
+            "fallback_title": "Fordep <em>Sun Stick</em>",
+            "fallback_price": "$25",
+            "fallback_description": "Matte finish, no white cast."
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "category": "Cleanser",
+            "best_seller": false,
+            "fallback_title": "Acnit <em>Ampoule</em>",
+            "fallback_price": "$25",
+            "fallback_description": "Calms acne & reduces redness."
+          }
+        },
+        "product_5": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "category": "Serum",
+            "best_seller": false,
+            "fallback_title": "Fordep <em>Sun Serum</em>",
+            "fallback_price": "$25",
+            "fallback_description": "Hydrates while protecting skin."
+          }
+        },
+        "product_6": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "category": "Serum",
+            "best_seller": true,
+            "fallback_title": "Sensiend <em>Ampoule</em>",
+            "fallback_price": "$20",
+            "fallback_description": "Soothes and strengthens barrier."
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4",
+        "product_5",
+        "product_6"
+      ],
+      "settings": {
+        "eyebrow": "OUR <em>PRODUCT</em>",
+        "index": "(02)",
+        "heading": "Your essentials, <em>reimagined.</em>",
+        "search_placeholder": "Search Our Products...",
+        "search_label": "Search",
+        "filter_label": "Filter :",
+        "all_label": "All",
+        "filter_1": "Cleanser",
+        "filter_2": "Serum",
+        "filter_3": "Moisturizer",
+        "filter_4": "Toner",
+        "best_seller_label": "Best Seller",
+        "add_to_cart_label": "Add to Cart",
+        "empty_message": "No products match your search.",
+        "background_color": "#ffffff",
+        "text_color": "#000000"
+      }
+    },
+    "aethere_ingredients": {
+      "type": "aethere-ingredients",
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Panthenol",
+            "emphasis": "(Vitamin B5)",
+            "text": "Soothes irritation and deeply hydrates sensitive skin."
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Ceramide",
+            "emphasis": "NP",
+            "text": "Helps strengthen the skin barrier and lock in moisture."
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Madeca",
+            "emphasis": "ssoside",
+            "text": "Calms redness and supports skin recovery."
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3"
+      ],
+      "settings": {
+        "index": "(03)",
+        "eyebrow_prefix": "OUR",
+        "eyebrow_emphasis": "Ingredients",
+        "heading_prefix": "What you",
+        "heading_emphasis_1": "put on",
+        "heading_second_prefix": "your",
+        "heading_emphasis_2": "skin matters.",
+        "product": "",
+        "dummy_title_prefix": "Sensiend",
+        "dummy_title_emphasis": "Ampoule",
+        "dummy_price": "$20",
+        "dummy_link": ""
+      }
+    },
+    "aethere_testimonials": {
+      "type": "aethere-testimonials",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "image_alt": "Brenda wearing a blue ribbon",
+            "quote": "<p>Aetheré helped me <em>simplify</em> my 10-step routine into 3 perfect products. My skin is <em>clearer than ever.</em></p>",
+            "author": "Brenda C.",
+            "preview_alt": "Preview of Brenda's testimonial"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "image_alt": "Maya in a minimal beauty portrait",
+            "quote": "<p>After a few weeks, my routine finally felt <em>calm and intentional.</em> The texture is lighter, and my skin feels balanced every morning.</p>",
+            "author": "Maya R.",
+            "preview_alt": "Preview of Maya's testimonial"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "image_alt": "Clarence in a clean beauty portrait",
+            "quote": "<p>I stopped chasing complicated routines. A few <em>thoughtful formulas</em> gave my skin the comfort and consistency it needed.</p>",
+            "author": "Clarence B.",
+            "preview_alt": "Preview of Clarence's testimonial"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3"
+      ],
+      "settings": {
+        "accessibility_label": "Customer testimonials",
+        "index": "(04)",
+        "eyebrow": "WHAT THEY SAY",
+        "next_label": "Next Slide",
+        "background_color": "#ffffff",
+        "text_color": "#000000"
+      }
+    },
     "featured_collection": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
         "title": "Featured products",
         "heading_size": "h2",
@@ -89,6 +302,10 @@
   "order": [
     "aethere_hero",
     "aethere_points",
+    "aethere_about",
+    "aethere_products",
+    "aethere_ingredients",
+    "aethere_testimonials",
     "featured_collection"
   ]
 }

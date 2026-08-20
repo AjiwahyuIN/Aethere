@@ -1,0 +1,687 @@
+<script src="{{ 'aethere-testimonials.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    background: {{ section.settings.background_color }};
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials {
+    color: {{ section.settings.text_color }};
+    overflow: hidden;
+    padding: 8rem 1.4rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__stage {
+    min-height: 57.4rem;
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__slides {
+    display: grid;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__slide {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-columns: 32.58% 5.66% minmax(0, 44.9%) 1fr;
+    min-height: 57.4rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(2rem);
+    transition: opacity 400ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    visibility: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__image-wrap {
+    grid-column: 1;
+    height: 57.4rem;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__image {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__content {
+    align-self: start;
+    grid-column: 3;
+    padding-top: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__quote-mark {
+    display: block;
+    height: 6.8rem;
+    margin-bottom: 1.6rem;
+    width: 6.8rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__quote {
+    font-family: var(--font-body-family);
+    font-size: clamp(3.8rem, 3.34vw, 4.8rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.4;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__quote p {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__quote em,
+  #shopify-section-{{ section.id }} .aethere-testimonials__quote i {
+    font-family: var(--font-accent-family);
+    font-weight: 400;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__author {
+    font-family: var(--font-body-family);
+    font-size: 3.2rem;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 4.8rem 0 0;
+    opacity: 0.8;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__orbit {
+    height: auto;
+    left: 70.96%;
+    pointer-events: none;
+    position: absolute;
+    top: 4.5rem;
+    width: 21.82%;
+    z-index: 0;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__dots {
+    align-items: center;
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+    position: absolute;
+    right: 0;
+    top: 3.7rem;
+    z-index: 3;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__dot {
+    background: currentColor;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    height: 0.6rem;
+    opacity: 0.08;
+    padding: 0;
+    transition: opacity 180ms ease, transform 180ms ease;
+    width: 0.6rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__dot.is-active {
+    border-radius: 0;
+    height: 1rem;
+    opacity: 1;
+    transform: rotate(45deg);
+    width: 1rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__preview {
+    align-items: end;
+    background: transparent;
+    border: 0;
+    bottom: 0;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    gap: 1.6rem;
+    grid-template-columns: minmax(6.2rem, auto) 22.2rem;
+    opacity: 0;
+    padding: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0.8rem;
+    text-align: left;
+    transform: translateX(1.2rem);
+    transition: opacity 300ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    visibility: hidden;
+    z-index: 3;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__preview.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__preview-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    padding-bottom: 0.2rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__preview-label {
+    align-items: center;
+    display: flex;
+    font-family: var(--font-body-family);
+    font-size: 1.4rem;
+    font-weight: 300;
+    gap: 0.8rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    opacity: 0.6;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__preview-label img {
+    height: 0.9rem;
+    width: 0.9rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__preview-name {
+    font-family: var(--font-body-family);
+    font-size: 1.6rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    opacity: 0.8;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__preview-image {
+    display: block;
+    height: 17rem;
+    object-fit: cover;
+    width: 22.2rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    position: absolute;
+    right: 0;
+    top: 30rem;
+    z-index: 4;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__control {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    height: 4rem;
+    padding: 0;
+    width: 4rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__control img {
+    display: block;
+    height: 100%;
+    transition: transform 180ms ease;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__control--previous img {
+    transform: rotate(180deg);
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__control:hover img {
+    transform: scale(1.06);
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__control--previous:hover img {
+    transform: rotate(180deg) scale(1.06);
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__meta {
+    bottom: 0;
+    display: flex;
+    font-family: var(--font-body-family);
+    font-size: 1.4rem;
+    gap: 0.7rem;
+    left: 33.71%;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    position: absolute;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__meta-index {
+    font-size: 0.9rem;
+  }
+
+  #shopify-section-{{ section.id }} .aethere-testimonials__status {
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .aethere-testimonials {
+      padding: 6.4rem 1.4rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__stage {
+      overflow:hidden;
+      min-height: 0;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__slide {
+      gap: 4rem;
+      grid-template-columns: minmax(24rem, 42%) minmax(0, 1fr);
+      min-height: 50rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__image-wrap {
+      height: 50rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__content {
+      grid-column: 2;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__quote {
+      font-size: clamp(3.2rem, 4.4vw, 4rem);
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__orbit {
+      left: auto;
+      right: -6rem;
+      width: 28rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__dots,
+    #shopify-section-{{ section.id }} .aethere-testimonials__preview,
+    #shopify-section-{{ section.id }} .aethere-testimonials__controls,
+    #shopify-section-{{ section.id }} .aethere-testimonials__meta {
+      position: relative;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__dots {
+      justify-content: flex-start;
+      margin-left: calc(42% + 4rem);
+      margin-top: 2rem;
+      right: auto;
+      top: auto;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__preview {
+      bottom: auto;
+      margin-left: auto;
+      margin-top: 3.2rem;
+      right: auto;
+      width: max-content;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__controls {
+      flex-direction: row;
+      margin-left: auto;
+      margin-top: 1.6rem;
+      right: auto;
+      top: auto;
+      width: max-content;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__meta {
+      bottom: auto;
+      left: auto;
+      margin-top: 3.2rem;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .aethere-testimonials {
+      padding: 4.8rem 0.8rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__slide {
+      gap: 2.8rem;
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__image-wrap {
+      aspect-ratio: auto;
+      grid-column: 1;
+      height: clamp(28rem, 88vw, 38rem);
+      max-height: none;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__content {
+      grid-column: 1;
+      padding: 0 0.6rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__quote-mark {
+      height: 5.2rem;
+      margin-bottom: 1.2rem;
+      width: 5.2rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__quote {
+      font-size: clamp(3rem, 9vw, 4rem);
+      line-height: 1.25;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__author {
+      font-size: 2.4rem;
+      margin-top: 3.2rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__orbit {
+      bottom: 25rem;
+      left: auto;
+      right: -8rem;
+      top: auto;
+      width: 24rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__dots {
+      margin-left: 0.6rem;
+      margin-top: 1.6rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__preview {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__controls {
+      margin-top: 1.2rem;
+    }
+
+    #shopify-section-{{ section.id }} .aethere-testimonials__meta {
+      margin-top: 1.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .aethere-testimonials__slide,
+    #shopify-section-{{ section.id }} .aethere-testimonials__preview,
+    #shopify-section-{{ section.id }} .aethere-testimonials__control img {
+      transition: none;
+    }
+  }
+{%- endstyle -%}
+
+<aethere-testimonials
+  class="aethere-testimonials"
+  data-section-id="{{ section.id }}"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ section.settings.accessibility_label | escape }}"
+>
+  <div class="aethere-testimonials__stage">
+    <img
+      class="aethere-testimonials__orbit"
+      src="{{ 'aethere-testimonial-orbit.svg' | asset_url }}"
+      alt=""
+      width="308"
+      height="221"
+      loading="lazy"
+    >
+
+    <div class="aethere-testimonials__slides">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign fallback_image = 'aethere-testimonial-brenda.jpg'
+          if forloop.index0 == 1
+            assign fallback_image = 'aethere-testimonial-maya.jpg'
+          endif
+        -%}
+        <article
+          class="aethere-testimonials__slide{% if forloop.first %} is-active{% endif %}"
+          data-testimonial-slide
+          data-block-id="{{ block.id }}"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ forloop.index }} of {{ forloop.length }}"
+          aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="aethere-testimonials__image-wrap">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 1400
+                | image_tag:
+                  class: 'aethere-testimonials__image',
+                  widths: '368, 552, 736, 920, 1200, 1400',
+                  sizes: '(min-width: 990px) 33vw, (min-width: 750px) 42vw, 100vw',
+                  loading: 'lazy',
+                  alt: block.settings.image_alt
+              }}
+            {%- else -%}
+              <img
+                class="aethere-testimonials__image"
+                src="{{ fallback_image | asset_url }}"
+                alt="{{ block.settings.image_alt | default: block.settings.author | escape }}"
+                width="2944"
+                height="3672"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+
+          <div class="aethere-testimonials__content">
+            <img
+              class="aethere-testimonials__quote-mark"
+              src="{{ 'icon-aethere-quote.svg' | asset_url }}"
+              alt=""
+              width="68"
+              height="68"
+            >
+            <div class="aethere-testimonials__quote">{{ block.settings.quote }}</div>
+            <p class="aethere-testimonials__author">– {{ block.settings.author }}</p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="aethere-testimonials__dots" aria-label="Choose a testimonial">
+        {%- for block in section.blocks -%}
+          <button
+            class="aethere-testimonials__dot{% if forloop.first %} is-active{% endif %}"
+            type="button"
+            data-testimonial-dot
+            data-testimonial-action="select"
+            data-slide-index="{{ forloop.index0 }}"
+            aria-label="Show testimonial {{ forloop.index }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+          ></button>
+        {%- endfor -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign next_index = forloop.index
+          if next_index >= section.blocks.size
+            assign next_index = 0
+          endif
+          assign next_block = section.blocks[next_index]
+          assign fallback_preview = 'aethere-testimonial-brenda.jpg'
+          if next_index == 1
+            assign fallback_preview = 'aethere-testimonial-maya.jpg'
+          endif
+          assign preview_image = next_block.settings.preview_image | default: next_block.settings.image
+        -%}
+        <button
+          class="aethere-testimonials__preview{% if forloop.first %} is-active{% endif %}"
+          type="button"
+          data-testimonial-preview
+          data-testimonial-action="preview"
+          aria-label="Show next testimonial by {{ next_block.settings.author | escape }}"
+          aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+        >
+          <span class="aethere-testimonials__preview-copy">
+            <span class="aethere-testimonials__preview-label">
+              {{ section.settings.next_label }}
+              <img src="{{ 'icon-aethere-slider-next.svg' | asset_url }}" alt="" width="9" height="9">
+            </span>
+            <span class="aethere-testimonials__preview-name">– {{ next_block.settings.author }}</span>
+          </span>
+          {%- if preview_image != blank -%}
+            {{
+              preview_image
+              | image_url: width: 600
+              | image_tag:
+                class: 'aethere-testimonials__preview-image',
+                widths: '222, 444, 600',
+                sizes: '(min-width: 750px) 222px, 48vw',
+                loading: 'lazy',
+                alt: next_block.settings.preview_alt
+            }}
+          {%- else -%}
+            <img
+              class="aethere-testimonials__preview-image"
+              src="{{ fallback_preview | asset_url }}"
+              alt="{{ next_block.settings.preview_alt | default: next_block.settings.author | escape }}"
+              width="2944"
+              height="2944"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </button>
+      {%- endfor -%}
+
+      <div class="aethere-testimonials__controls">
+        <button
+          class="aethere-testimonials__control"
+          type="button"
+          data-testimonial-action="next"
+          aria-label="Next testimonial"
+        >
+          <img src="{{ 'icon-aethere-slider-control.svg' | asset_url }}" alt="" width="40" height="40">
+        </button>
+        <button
+          class="aethere-testimonials__control aethere-testimonials__control--previous"
+          type="button"
+          data-testimonial-action="previous"
+          aria-label="Previous testimonial"
+        >
+          <img src="{{ 'icon-aethere-slider-control.svg' | asset_url }}" alt="" width="40" height="40">
+        </button>
+      </div>
+    {%- endif -%}
+
+    <div class="aethere-testimonials__meta" aria-hidden="true">
+      <span class="aethere-testimonials__meta-index">{{ section.settings.index }}</span>
+      <span>{{ section.settings.eyebrow }}</span>
+    </div>
+
+    <span class="aethere-testimonials__status" data-testimonial-status aria-live="polite"></span>
+  </div>
+</aethere-testimonials>
+
+{% schema %}
+{
+  "name": "Aethere testimonials",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "Customer testimonials"
+    },
+    {
+      "type": "text",
+      "id": "index",
+      "label": "Section index",
+      "default": "(04)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Section label",
+      "default": "WHAT THEY SAY"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "Next slide label",
+      "default": "Next Slide"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Main image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Main image alt text"
+        },
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "Quote",
+          "default": "<p>Aetheré helped me <em>simplify</em> my 10-step routine into 3 perfect products. My skin is <em>clearer than ever.</em></p>"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "author",
+          "label": "Author",
+          "default": "Brenda C."
+        },
+        {
+          "type": "image_picker",
+          "id": "preview_image",
+          "label": "Preview crop",
+          "info": "Uses the main image when left empty."
+        },
+        {
+          "type": "text",
+          "id": "preview_alt",
+          "label": "Preview image alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aethere testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,140 @@
+{%- comment -%}
+  Renders an Aethere product card with a Shopify product or editable fallback content.
+
+  Accepts:
+  - block: Product section block
+  - section: Parent section
+  - fallback_asset: Theme asset filename used when no Shopify product is selected
+{%- endcomment -%}
+
+{%- liquid
+  assign card_product = block.settings.product
+  assign card_title = block.settings.fallback_title
+  assign card_price = block.settings.fallback_price
+  assign card_description = block.settings.fallback_description
+  assign card_category = block.settings.category
+
+  if card_product != blank
+    assign card_title = card_product.title
+    assign card_price = card_product.price | money
+    assign card_description = card_product.description | strip_html | truncate: 90
+    if card_category == blank
+      assign card_category = card_product.type
+    endif
+  endif
+
+  capture card_search_text
+    echo card_title | strip_html
+    echo ' '
+    echo card_description | strip_html
+    echo ' '
+    echo card_category
+  endcapture
+
+  assign product_form_id = 'AethereProductForm-' | append: section.id | append: '-' | append: block.id
+  assign needs_options = false
+  if card_product != blank and card_product.variants_count > 1
+    assign needs_options = true
+  endif
+-%}
+
+<article
+  class="aethere-products__card"
+  data-product-card
+  data-product-category="{{ card_category | escape }}"
+  data-product-search="{{ card_search_text | strip_newlines | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="aethere-products__media">
+    {%- if card_product != blank -%}
+      <a class="aethere-products__image-link" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">
+        {%- if card_product.featured_image != blank -%}
+          {{
+            card_product.featured_image
+            | image_url: width: 900
+            | image_tag:
+              class: 'aethere-products__image',
+              widths: '280, 420, 600, 760, 900',
+              sizes: '(min-width: 990px) 32vw, (min-width: 750px) 50vw, 100vw',
+              loading: 'lazy',
+              alt: card_product.featured_image.alt
+          }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'aethere-products__image aethere-products__placeholder' }}
+        {%- endif -%}
+      </a>
+    {%- else -%}
+      <img
+        class="aethere-products__image aethere-products__image--fallback"
+        src="{{ fallback_asset | asset_url }}"
+        alt="{{ card_title | strip_html | escape }}"
+        width="489"
+        height="948"
+        loading="lazy"
+      >
+    {%- endif -%}
+
+    {%- if block.settings.best_seller -%}
+      <span class="aethere-products__badge">
+        <img src="{{ 'icon-aethere-best-seller.svg' | asset_url }}" alt="" width="18" height="18">
+        {{ section.settings.best_seller_label }}
+      </span>
+    {%- endif -%}
+  </div>
+
+  <div class="aethere-products__details">
+    <div class="aethere-products__copy">
+      <div class="aethere-products__title-row">
+        <h3 class="aethere-products__title">
+          {%- if card_product != blank -%}
+            <a href="{{ card_product.url }}">{{ card_title | escape }}</a>
+          {%- else -%}
+            {{ card_title }}
+          {%- endif -%}
+        </h3>
+        <span class="aethere-products__price">{{ card_price }}</span>
+      </div>
+      <p class="aethere-products__description">{{ card_description }}</p>
+    </div>
+
+    {%- if card_product != blank and needs_options -%}
+      <a class="aethere-products__button" href="{{ card_product.url }}">
+        {{ 'products.product.choose_options' | t }}
+      </a>
+    {%- elsif card_product != blank -%}
+      <product-form data-section-id="{{ section.id }}">
+        {%- form 'product', card_product, id: product_form_id, class: 'aethere-products__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input
+            type="hidden"
+            name="id"
+            value="{{ card_product.selected_or_first_available_variant.id }}"
+            class="product-variant-id"
+            {% unless card_product.selected_or_first_available_variant.available %}disabled{% endunless %}
+          >
+          <button
+            class="aethere-products__button"
+            type="submit"
+            name="add"
+            aria-live="polite"
+            data-sold-out-message="true"
+            {% unless card_product.selected_or_first_available_variant.available %}disabled{% endunless %}
+          >
+            <span>
+              {%- if card_product.selected_or_first_available_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </span>
+            <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+            {%- render 'loading-spinner' -%}
+          </button>
+        {%- endform -%}
+      </product-form>
+    {%- else -%}
+      <button class="aethere-products__button" type="button" disabled aria-disabled="true">
+        {{ section.settings.add_to_cart_label }}
+      </button>
+    {%- endif -%}
+  </div>
+</article>

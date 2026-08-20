@@ -2,6 +2,8 @@
   Renders social icons.
   Accepts:
   - class: {String} a class to be added to the <ul> element (optional).
+  - variant: {String} renders a layout-specific icon set (optional).
+  - whatsapp_link: {String} WhatsApp URL used by the Aethere variant (optional).
 
   Usage:
   {% render 'social-icons',
@@ -9,6 +11,58 @@
   %}
 {% endcomment %}
 
+{%- if variant == 'aethere' -%}
+  <ul class="aethere-footer__socials{% if class %} {{ class }}{% endif %}" role="list">
+    <li>
+      {%- if settings.social_instagram_link != blank -%}
+        <a class="aethere-footer__social-link" href="{{ settings.social_instagram_link }}">
+          <img src="{{ 'icon-aethere-instagram.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+          <span class="visually-hidden">{{ 'general.social.links.instagram' | t }}</span>
+        </a>
+      {%- else -%}
+        <span class="aethere-footer__social-link" aria-hidden="true">
+          <img src="{{ 'icon-aethere-instagram.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+        </span>
+      {%- endif -%}
+    </li>
+    <li>
+      {%- if whatsapp_link != blank -%}
+        <a class="aethere-footer__social-link" href="{{ whatsapp_link }}">
+          <img src="{{ 'icon-aethere-whatsapp.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+          <span class="visually-hidden">WhatsApp</span>
+        </a>
+      {%- else -%}
+        <span class="aethere-footer__social-link" aria-hidden="true">
+          <img src="{{ 'icon-aethere-whatsapp.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+        </span>
+      {%- endif -%}
+    </li>
+    <li>
+      {%- if settings.social_facebook_link != blank -%}
+        <a class="aethere-footer__social-link" href="{{ settings.social_facebook_link }}">
+          <img src="{{ 'icon-aethere-facebook.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+          <span class="visually-hidden">{{ 'general.social.links.facebook' | t }}</span>
+        </a>
+      {%- else -%}
+        <span class="aethere-footer__social-link" aria-hidden="true">
+          <img src="{{ 'icon-aethere-facebook.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+        </span>
+      {%- endif -%}
+    </li>
+    <li>
+      {%- if settings.social_youtube_link != blank -%}
+        <a class="aethere-footer__social-link" href="{{ settings.social_youtube_link }}">
+          <img src="{{ 'icon-aethere-youtube.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+          <span class="visually-hidden">{{ 'general.social.links.youtube' | t }}</span>
+        </a>
+      {%- else -%}
+        <span class="aethere-footer__social-link" aria-hidden="true">
+          <img src="{{ 'icon-aethere-youtube.svg' | asset_url }}" alt="" width="18" height="18" loading="lazy">
+        </span>
+      {%- endif -%}
+    </li>
+  </ul>
+{%- else -%}
 <ul class="list-unstyled list-social{% if class %} {{ class}}{% endif %}" role="list">
   {%- if settings.social_facebook_link != blank -%}
     <li class="list-social__item">
@@ -101,3 +155,4 @@
     </li>
   {%- endif -%}
 </ul>
+{%- endif -%}

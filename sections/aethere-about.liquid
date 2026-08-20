@@ -1,0 +1,469 @@
+{%- liquid
+  assign about_image = section.settings.image
+  assign image_alt = section.settings.image_alt
+  if image_alt == blank and about_image != blank
+    assign image_alt = about_image.alt
+  endif
+-%}
+
+{%- style -%}
+  #AethereAbout-{{ section.id }} {
+    padding: 14px 24px;
+    color: #000;
+    background: #fff;
+  }
+
+  #AethereAbout-{{ section.id }} * {
+    box-sizing: border-box;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__inner {
+    display: flex;
+    min-height: 541px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__intro {
+    display: flex;
+    width: min(876px, 100%);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__copy {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__eyebrow {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding-left: 21px;
+    color: #000;
+    font-family: var(--font-body-family);
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__index {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    font-size: 0.9rem;
+    opacity: 0.6;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__eyebrow em,
+  #AethereAbout-{{ section.id }} .aethere-about__heading em,
+  #AethereAbout-{{ section.id }} .aethere-about__caption em {
+    font-family: var(--font-accent-family);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__heading {
+    margin: 0;
+    color: #000;
+    font-family: var(--font-body-family);
+    font-size: clamp(4.6rem, 4.167vw, 6rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__heading-line {
+    display: block;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__mark {
+    display: flex;
+    width: 48px;
+    height: 25px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__mark img {
+    display: block;
+    width: 25px;
+    height: 48px;
+    transform: rotate(90deg);
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__details {
+    display: grid;
+    grid-template-columns: minmax(0, 395px) minmax(280px, 336px);
+    justify-content: end;
+    align-items: start;
+    gap: clamp(64px, 17.3vw, 249px);
+    width: 100%;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__art {
+    position: relative;
+    width: 100%;
+    max-width: 395px;
+    margin: 0;
+    aspect-ratio: 395 / 240;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__orbit,
+  #AethereAbout-{{ section.id }} .aethere-about__line,
+  #AethereAbout-{{ section.id }} .aethere-about__image {
+    position: absolute;
+    display: block;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__orbit {
+    top: 8.33%;
+    left: 21.01%;
+    width: 45.77%;
+    height: auto;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__line {
+    top: 45.83%;
+    left: 0;
+    width: 48.1%;
+    height: 1px;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__image {
+    top: 0;
+    left: 43.8%;
+    width: 56.2%;
+    height: 91.67%;
+    object-fit: cover;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__image-meta {
+    position: absolute;
+    top: 95%;
+    left: 43.8%;
+    display: flex;
+    width: 56.2%;
+    justify-content: space-between;
+    gap: 16px;
+    color: #000;
+    font-family: var(--font-body-family);
+    font-size: 1.2rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__caption,
+  #AethereAbout-{{ section.id }} .aethere-about__image-copyright {
+    margin: 0;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__text {
+    width: 100%;
+    max-width: 336px;
+    font-family: var(--font-body-family);
+    font-size: 1.6rem;
+    letter-spacing: 0;
+    line-height: 1.6;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__description {
+    margin: 0;
+    color: #000;
+    text-align: justify;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__link {
+    display: inline-block;
+    margin-top: 28px;
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-transform: uppercase;
+  }
+
+  #AethereAbout-{{ section.id }} a.aethere-about__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__link:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 4px;
+  }
+
+  @media screen and (max-width: 989px) {
+    #AethereAbout-{{ section.id }} .aethere-about__inner {
+      min-height: 0;
+      gap: 72px;
+    }
+
+    #AethereAbout-{{ section.id }} .aethere-about__details {
+      grid-template-columns: minmax(300px, 395px) minmax(260px, 336px);
+      justify-content: space-between;
+      gap: 48px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #AethereAbout-{{ section.id }} {
+      padding: 40px 16px;
+    }
+
+    #AethereAbout-{{ section.id }} .aethere-about__inner,
+    #AethereAbout-{{ section.id }} .aethere-about__intro {
+      gap: 48px;
+    }
+
+    #AethereAbout-{{ section.id }} .aethere-about__heading {
+      font-size: clamp(3.6rem, 10.5vw, 5.2rem);
+      line-height: 1.12;
+    }
+
+    #AethereAbout-{{ section.id }} .aethere-about__heading-line {
+      display: inline;
+    }
+
+    #AethereAbout-{{ section.id }} .aethere-about__details {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 48px;
+    }
+
+    #AethereAbout-{{ section.id }} .aethere-about__art {
+      width: min(100%, 395px);
+    }
+
+    #AethereAbout-{{ section.id }} .aethere-about__text {
+      max-width: 395px;
+    }
+
+    #AethereAbout-{{ section.id }} .aethere-about__description {
+      text-align: left;
+    }
+  }
+
+{%- endstyle -%}
+
+<section id="AethereAbout-{{ section.id }}" class="aethere-about">
+  <div class="aethere-about__inner">
+    <div class="aethere-about__intro">
+      <div class="aethere-about__copy">
+        <p class="aethere-about__eyebrow">
+          <span class="aethere-about__index">{{ section.settings.index | escape }}</span>
+          {{ section.settings.eyebrow_prefix | escape }} <em>{{ section.settings.eyebrow_emphasis | escape }}</em>
+        </p>
+        <h2 class="aethere-about__heading">
+          <span class="aethere-about__heading-line">
+            {{- section.settings.heading_prefix | escape }} <em>{{ section.settings.heading_emphasis_1 | escape }}</em>
+            {{- ' ' -}}{{ section.settings.heading_suffix | escape -}}
+          </span>
+          <span class="aethere-about__heading-line">
+            <em>{{ section.settings.heading_emphasis_2 | escape }}</em>
+            {{- ' ' -}}{{ section.settings.heading_connector | escape }}
+            <em>{{ section.settings.heading_emphasis_3 | escape }}</em>
+          </span>
+        </h2>
+      </div>
+
+      <div class="aethere-about__mark" aria-hidden="true">
+        <img src="{{ 'icon-aethere-about-mark.svg' | asset_url }}" alt="" width="25" height="48">
+      </div>
+    </div>
+
+    <div class="aethere-about__details">
+      <figure class="aethere-about__art">
+        <img
+          class="aethere-about__orbit"
+          src="{{ 'aethere-about-orbit.svg' | asset_url }}"
+          alt=""
+          width="181"
+          height="181"
+          loading="lazy"
+        >
+        <img
+          class="aethere-about__line"
+          src="{{ 'aethere-about-line.svg' | asset_url }}"
+          alt=""
+          width="190"
+          height="1"
+          loading="lazy"
+        >
+        {%- if about_image != blank -%}
+          {%- assign image_height = about_image.width | divided_by: about_image.aspect_ratio -%}
+          {{
+            about_image
+            | image_url: width: 900
+            | image_tag:
+              class: 'aethere-about__image',
+              widths: '240, 360, 480, 720, 900',
+              sizes: '(max-width: 749px) 56vw, 222px',
+              width: about_image.width,
+              height: image_height,
+              loading: 'lazy',
+              alt: image_alt
+          }}
+        {%- else -%}
+          <img
+            class="aethere-about__image"
+            src="{{ 'aethere-about-products.png' | asset_url }}"
+            alt="{{ image_alt | default: 'Aethere skincare products' | escape }}"
+            width="408"
+            height="512"
+            loading="lazy"
+          >
+        {%- endif -%}
+        <figcaption class="aethere-about__image-meta">
+          <p class="aethere-about__caption">
+            {{- section.settings.caption_prefix | escape -}}<em>{{ section.settings.caption_emphasis | escape }}</em>
+            {{- section.settings.caption_suffix | escape -}}
+          </p>
+          <p class="aethere-about__image-copyright">{{ section.settings.image_copyright | escape }}</p>
+        </figcaption>
+      </figure>
+
+      <div class="aethere-about__text">
+        <p class="aethere-about__description">{{ section.settings.description | escape }}</p>
+        {%- if section.settings.link_label != blank -%}
+          {%- if section.settings.link_url != blank -%}
+            <a class="aethere-about__link" href="{{ section.settings.link_url }}">
+              {{- section.settings.link_label | escape -}}
+            </a>
+          {%- else -%}
+            <span class="aethere-about__link">{{ section.settings.link_label | escape }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Aethere about",
+  "tag": "section",
+  "class": "aethere-about-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "index",
+      "label": "Section number",
+      "default": "(01)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_prefix",
+      "label": "Eyebrow text",
+      "default": "ABOUT"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_emphasis",
+      "label": "Eyebrow italic text",
+      "default": "US"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading opening",
+      "default": "Because your"
+    },
+    {
+      "type": "text",
+      "id": "heading_emphasis_1",
+      "label": "First italic text",
+      "default": "skin deserves care"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "First line ending",
+      "default": "that’s"
+    },
+    {
+      "type": "text",
+      "id": "heading_emphasis_2",
+      "label": "Second italic text",
+      "default": "effortless, effective,"
+    },
+    {
+      "type": "text",
+      "id": "heading_connector",
+      "label": "Heading connector",
+      "default": "and"
+    },
+    {
+      "type": "text",
+      "id": "heading_emphasis_3",
+      "label": "Final italic text",
+      "default": "made with intention."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Product image alt text",
+      "default": "Aethere skincare products"
+    },
+    {
+      "type": "text",
+      "id": "caption_prefix",
+      "label": "Image caption opening",
+      "default": "Aeth"
+    },
+    {
+      "type": "text",
+      "id": "caption_emphasis",
+      "label": "Image caption italic text",
+      "default": "eré"
+    },
+    {
+      "type": "text",
+      "id": "caption_suffix",
+      "label": "Image caption ending",
+      "default": " Product"
+    },
+    {
+      "type": "text",
+      "id": "image_copyright",
+      "label": "Image copyright",
+      "default": "©2025"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Aetheré believe that beauty should feel effortless. Our products are designed with intention—minimal ingredients, maximum benefits. No chemicals, no unnecessary steps. Just clean, aesthetic skincare made for your everyday rituals."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Read more About Us"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aethere about"
+    }
+  ]
+}
+{% endschema %}
