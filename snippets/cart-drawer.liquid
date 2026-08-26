@@ -15,9 +15,71 @@
   .drawer {
     visibility: hidden;
   }
+
+  .aethere-cart-drawer.drawer {
+    -webkit-backdrop-filter: blur(40px) saturate(65%) brightness(0.94);
+    align-items: stretch;
+    backdrop-filter: blur(40px) saturate(65%) brightness(0.94);
+    background: rgba(214, 219, 224, 0.5);
+    height: calc(100% - var(--header-bottom-position, 59px));
+    padding: 16px;
+    top: var(--header-bottom-position, 59px);
+    z-index: 2;
+  }
+
+  .aethere-cart-drawer .cart-drawer__overlay {
+    background: transparent;
+    top: var(--header-bottom-position, 59px);
+  }
+
+  .aethere-cart-drawer .drawer__inner {
+    align-self: stretch;
+    background: rgb(var(--color-background));
+    border: 0;
+    border-radius: 32px;
+    height: auto;
+    max-width: calc(100vw - 32px);
+    opacity: 0;
+    padding-inline: clamp(20px, 3vw, 40px);
+    transform: translateY(-12px) scale(0.985);
+    transform-origin: top right;
+    transition: opacity 280ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    width: min(720px, calc(50vw - 24px));
+    z-index: 1;
+  }
+
+  .aethere-cart-drawer.drawer.active .drawer__inner {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @media screen and (max-width: 749px) {
+    .aethere-cart-drawer.drawer {
+      height: calc(100% - var(--header-bottom-position, 56px));
+      padding: 8px;
+      top: var(--header-bottom-position, 56px);
+    }
+
+    .aethere-cart-drawer .cart-drawer__overlay {
+      top: var(--header-bottom-position, 56px);
+    }
+
+    .aethere-cart-drawer .drawer__inner {
+      border-radius: 24px;
+      max-width: none;
+      padding-inline: 20px;
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aethere-cart-drawer .drawer__inner {
+      transition: none;
+    }
+  }
 </style>
 
-<cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
+<cart-drawer class="drawer aethere-cart-drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
     <div

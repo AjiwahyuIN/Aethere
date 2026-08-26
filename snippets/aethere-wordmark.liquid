@@ -1,16 +1,15 @@
 {% doc %}
-  Renders the split Aethere wordmark used by the site chrome.
+  Renders the rich text Aethere wordmark used by the site chrome.
 
-  @param {string} primary - Upright portion of the wordmark.
-  @param {string} accent - Italic portion of the wordmark.
+  @param {string} text - Inline rich text. Emphasized text uses the accent font.
 
   @example
-  {% render 'aethere-wordmark', primary: 'Aeth', accent: 'eré' %}
+  {% render 'aethere-wordmark', text: 'Aeth<em>eré</em>' %}
 {% enddoc %}
 
-{%- if primary != blank or accent != blank -%}
-  <span class="aethere-wordmark" aria-label="{{ primary | append: accent | escape }}">
-    <span aria-hidden="true">{{ primary | escape }}</span><em aria-hidden="true">{{ accent | escape }}</em>
+{%- if text != blank -%}
+  <span class="aethere-wordmark" aria-label="{{ text | strip_html | escape }}">
+    <span aria-hidden="true">{{ text }}</span>
   </span>
 {%- else -%}
   <span class="aethere-wordmark">{{ shop.name | escape }}</span>

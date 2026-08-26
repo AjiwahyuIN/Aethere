@@ -4,10 +4,7 @@
       "type": "aethere-hero",
       "settings": {
         "overlay_opacity": 8,
-        "heading_prefix": "Clean",
-        "heading_emphasis_1": "skin —",
-        "heading_middle": "starts",
-        "heading_emphasis_2": "here.",
+        "heading": "Clean <em>skin —</em> starts <em>here.</em>",
         "scroll_label": "Scroll down",
         "scroll_target": "#shopify-section-aethere_points"
       }
@@ -61,20 +58,12 @@
       "type": "aethere-about",
       "settings": {
         "index": "(01)",
-        "eyebrow_prefix": "ABOUT",
-        "eyebrow_emphasis": "US",
-        "heading_prefix": "Because your",
-        "heading_emphasis_1": "skin deserves care",
-        "heading_suffix": "that’s",
-        "heading_emphasis_2": "effortless, effective,",
-        "heading_connector": "and",
-        "heading_emphasis_3": "made with intention.",
+        "eyebrow": "ABOUT <em>US</em>",
+        "heading": "Because your <em>skin deserves care</em> that’s <em>effortless, effective,</em> and <em>made with intention.</em>",
         "image_alt": "Aethere skincare products",
-        "caption_prefix": "Aeth",
-        "caption_emphasis": "eré",
-        "caption_suffix": " Product",
+        "image_caption": "Aeth<em>eré</em> Product",
         "image_copyright": "©2025",
-        "description": "Aetheré believe that beauty should feel effortless. Our products are designed with intention—minimal ingredients, maximum benefits. No chemicals, no unnecessary steps. Just clean, aesthetic skincare made for your everyday rituals.",
+        "description": "<p>Aetheré believe that beauty should feel effortless. Our products are designed with intention—minimal ingredients, maximum benefits. No chemicals, no unnecessary steps. Just clean, aesthetic skincare made for your everyday rituals.</p>",
         "link_label": "Read more About Us",
         "link_url": ""
       }

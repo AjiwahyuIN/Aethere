@@ -1,0 +1,141 @@
+{% comment %}
+  Homepage preloader. Its exit timeline is coordinated with the Aethere hero by aethere-hero-motion.js.
+{% endcomment %}
+
+<style>
+  body.aethere-preloader-active {
+    overflow: hidden;
+  }
+
+  body.aethere-preloader-active .aethere-header .aethere-wordmark,
+  body.aethere-preloader-active .aethere-header .header__heading-logo-wrapper {
+    opacity: 0;
+  }
+
+  .aethere-preloader {
+    align-items: center;
+    background: #fff;
+    color: #000;
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    position: fixed;
+    z-index: 10000;
+  }
+
+  .aethere-preloader__viewport {
+    align-items: center;
+    display: flex;
+    min-height: 1.2em;
+    overflow: visible;
+    position: relative;
+  }
+
+  .aethere-preloader__word {
+    align-items: baseline;
+    display: inline-flex;
+    font-family: var(--font-body-family);
+    font-size: clamp(4.8rem, 7vw, 9.6rem);
+    font-weight: var(--font-body-weight);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .aethere-preloader__letter {
+    display: block;
+    opacity: 0.82;
+    transform: translate3d(var(--scatter-x), var(--scatter-y), 0);
+    transform-origin: center;
+    will-change: opacity, transform;
+  }
+
+  .aethere-preloader__letter:nth-child(1) {
+    --scatter-x: -38vw;
+    --scatter-y: -27vh;
+  }
+
+  .aethere-preloader__letter:nth-child(2) {
+    --scatter-x: -27vw;
+    --scatter-y: 29vh;
+  }
+
+  .aethere-preloader__letter:nth-child(3) {
+    --scatter-x: -13vw;
+    --scatter-y: -36vh;
+  }
+
+  .aethere-preloader__letter:nth-child(4) {
+    --scatter-x: 5vw;
+    --scatter-y: 34vh;
+  }
+
+  .aethere-preloader__letter:nth-child(5) {
+    --scatter-x: 20vw;
+    --scatter-y: -31vh;
+  }
+
+  .aethere-preloader__letter:nth-child(6) {
+    --scatter-x: 34vw;
+    --scatter-y: 21vh;
+  }
+
+  .aethere-preloader__letter:nth-child(7) {
+    --scatter-x: 43vw;
+    --scatter-y: -22vh;
+  }
+
+  .aethere-preloader__letter--accent {
+    font-family: var(--font-accent-family);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.aethere-preloader-active {
+      overflow: auto;
+    }
+
+    body.aethere-preloader-active .aethere-header .aethere-wordmark,
+    body.aethere-preloader-active .aethere-header .header__heading-logo-wrapper {
+      opacity: 1;
+    }
+
+    .aethere-preloader {
+      display: none;
+    }
+  }
+</style>
+
+<div class="aethere-preloader" data-aethere-preloader role="status" aria-label="Loading">
+  <div class="aethere-preloader__viewport" aria-hidden="true">
+    <span class="aethere-preloader__word" data-aethere-preloader-word>
+      <span class="aethere-preloader__letter">A</span><span class="aethere-preloader__letter">e</span><span class="aethere-preloader__letter">t</span><span class="aethere-preloader__letter">h</span><em class="aethere-preloader__letter aethere-preloader__letter--accent">e</em><em class="aethere-preloader__letter aethere-preloader__letter--accent">r</em><em class="aethere-preloader__letter aethere-preloader__letter--accent">e</em>
+    </span>
+  </div>
+</div>
+
+<script>
+  window.setTimeout(function () {
+    if (window.gsap) return;
+    document.body.classList.remove('aethere-preloader-active');
+    document.querySelector('[data-aethere-preloader]')?.remove();
+  }, 5000);
+</script>
+
+<noscript>
+  <style>
+    body.aethere-preloader-active {
+      overflow: auto;
+    }
+
+    body.aethere-preloader-active .aethere-header .aethere-wordmark,
+    body.aethere-preloader-active .aethere-header .header__heading-logo-wrapper {
+      opacity: 1;
+    }
+
+    .aethere-preloader {
+      display: none;
+    }
+  </style>
+</noscript>

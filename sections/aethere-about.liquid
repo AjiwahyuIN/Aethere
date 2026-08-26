@@ -80,10 +80,6 @@
     line-height: 1.2;
   }
 
-  #AethereAbout-{{ section.id }} .aethere-about__heading-line {
-    display: block;
-  }
-
   #AethereAbout-{{ section.id }} .aethere-about__mark {
     display: flex;
     width: 48px;
@@ -180,6 +176,14 @@
     text-align: justify;
   }
 
+  #AethereAbout-{{ section.id }} .aethere-about__description p {
+    margin: 0;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__description p + p {
+    margin-top: 1em;
+  }
+
   #AethereAbout-{{ section.id }} .aethere-about__link {
     display: inline-block;
     margin-top: 28px;
@@ -226,10 +230,6 @@
       line-height: 1.12;
     }
 
-    #AethereAbout-{{ section.id }} .aethere-about__heading-line {
-      display: inline;
-    }
-
     #AethereAbout-{{ section.id }} .aethere-about__details {
       grid-template-columns: minmax(0, 1fr);
       justify-items: center;
@@ -257,19 +257,9 @@
       <div class="aethere-about__copy">
         <p class="aethere-about__eyebrow">
           <span class="aethere-about__index">{{ section.settings.index | escape }}</span>
-          {{ section.settings.eyebrow_prefix | escape }} <em>{{ section.settings.eyebrow_emphasis | escape }}</em>
+          {{ section.settings.eyebrow }}
         </p>
-        <h2 class="aethere-about__heading">
-          <span class="aethere-about__heading-line">
-            {{- section.settings.heading_prefix | escape }} <em>{{ section.settings.heading_emphasis_1 | escape }}</em>
-            {{- ' ' -}}{{ section.settings.heading_suffix | escape -}}
-          </span>
-          <span class="aethere-about__heading-line">
-            <em>{{ section.settings.heading_emphasis_2 | escape }}</em>
-            {{- ' ' -}}{{ section.settings.heading_connector | escape }}
-            <em>{{ section.settings.heading_emphasis_3 | escape }}</em>
-          </span>
-        </h2>
+        <h2 class="aethere-about__heading">{{ section.settings.heading }}</h2>
       </div>
 
       <div class="aethere-about__mark" aria-hidden="true">
@@ -320,16 +310,13 @@
           >
         {%- endif -%}
         <figcaption class="aethere-about__image-meta">
-          <p class="aethere-about__caption">
-            {{- section.settings.caption_prefix | escape -}}<em>{{ section.settings.caption_emphasis | escape }}</em>
-            {{- section.settings.caption_suffix | escape -}}
-          </p>
+          <p class="aethere-about__caption">{{ section.settings.image_caption }}</p>
           <p class="aethere-about__image-copyright">{{ section.settings.image_copyright | escape }}</p>
         </figcaption>
       </figure>
 
       <div class="aethere-about__text">
-        <p class="aethere-about__description">{{ section.settings.description | escape }}</p>
+        <div class="aethere-about__description rte">{{ section.settings.description }}</div>
         {%- if section.settings.link_label != blank -%}
           {%- if section.settings.link_url != blank -%}
             <a class="aethere-about__link" href="{{ section.settings.link_url }}">
@@ -360,52 +347,18 @@
       "default": "(01)"
     },
     {
-      "type": "text",
-      "id": "eyebrow_prefix",
-      "label": "Eyebrow text",
-      "default": "ABOUT"
+      "type": "inline_richtext",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "ABOUT <em>US</em>",
+      "info": "Use italic formatting for text that should use the accent font."
     },
     {
-      "type": "text",
-      "id": "eyebrow_emphasis",
-      "label": "Eyebrow italic text",
-      "default": "US"
-    },
-    {
-      "type": "text",
-      "id": "heading_prefix",
-      "label": "Heading opening",
-      "default": "Because your"
-    },
-    {
-      "type": "text",
-      "id": "heading_emphasis_1",
-      "label": "First italic text",
-      "default": "skin deserves care"
-    },
-    {
-      "type": "text",
-      "id": "heading_suffix",
-      "label": "First line ending",
-      "default": "that’s"
-    },
-    {
-      "type": "text",
-      "id": "heading_emphasis_2",
-      "label": "Second italic text",
-      "default": "effortless, effective,"
-    },
-    {
-      "type": "text",
-      "id": "heading_connector",
-      "label": "Heading connector",
-      "default": "and"
-    },
-    {
-      "type": "text",
-      "id": "heading_emphasis_3",
-      "label": "Final italic text",
-      "default": "made with intention."
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Because your <em>skin deserves care</em> that’s <em>effortless, effective,</em> and <em>made with intention.</em>",
+      "info": "Use italic formatting for text that should use the accent font."
     },
     {
       "type": "image_picker",
@@ -419,22 +372,11 @@
       "default": "Aethere skincare products"
     },
     {
-      "type": "text",
-      "id": "caption_prefix",
-      "label": "Image caption opening",
-      "default": "Aeth"
-    },
-    {
-      "type": "text",
-      "id": "caption_emphasis",
-      "label": "Image caption italic text",
-      "default": "eré"
-    },
-    {
-      "type": "text",
-      "id": "caption_suffix",
-      "label": "Image caption ending",
-      "default": " Product"
+      "type": "inline_richtext",
+      "id": "image_caption",
+      "label": "Image caption",
+      "default": "Aeth<em>eré</em> Product",
+      "info": "Use italic formatting for text that should use the accent font."
     },
     {
       "type": "text",
@@ -443,10 +385,10 @@
       "default": "©2025"
     },
     {
-      "type": "textarea",
+      "type": "richtext",
       "id": "description",
       "label": "Description",
-      "default": "Aetheré believe that beauty should feel effortless. Our products are designed with intention—minimal ingredients, maximum benefits. No chemicals, no unnecessary steps. Just clean, aesthetic skincare made for your everyday rituals."
+      "default": "<p>Aetheré believe that beauty should feel effortless. Our products are designed with intention—minimal ingredients, maximum benefits. No chemicals, no unnecessary steps. Just clean, aesthetic skincare made for your everyday rituals.</p>"
     },
     {
       "type": "text",

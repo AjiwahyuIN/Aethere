@@ -11,16 +11,18 @@ class CartDrawer extends HTMLElement {
     const cartLink = document.querySelector('#cart-icon-bubble');
     if (!cartLink) return;
 
+    this.cartLink = cartLink;
     cartLink.setAttribute('role', 'button');
     cartLink.setAttribute('aria-haspopup', 'dialog');
+    cartLink.setAttribute('aria-expanded', 'false');
     cartLink.addEventListener('click', (event) => {
       event.preventDefault();
-      this.open(cartLink);
+      this.classList.contains('active') ? this.close() : this.open(cartLink);
     });
     cartLink.addEventListener('keydown', (event) => {
       if (event.code.toUpperCase() === 'SPACE') {
         event.preventDefault();
-        this.open(cartLink);
+        this.classList.contains('active') ? this.close() : this.open(cartLink);
       }
     });
   }
@@ -28,6 +30,16 @@ class CartDrawer extends HTMLElement {
   open(triggeredBy) {
     if (this.classList.contains('active')) return;
     if (triggeredBy) this.setActiveElement(triggeredBy);
+    this.header = this.header || document.querySelector('.section-header');
+    if (this.header) {
+      document.documentElement.style.setProperty(
+        '--header-bottom-position',
+        `${Math.max(0, Math.round(this.header.getBoundingClientRect().bottom))}px`,
+      );
+      this.header.classList.add('cart-open');
+    }
+    this.cartLink?.setAttribute('aria-expanded', 'true');
+    this.cartLink?.setAttribute('aria-label', this.cartLink.dataset.closeLabel || 'Close');
     const cartDrawerNote = this.querySelector('[id^="Details-"] summary');
     if (cartDrawerNote && !cartDrawerNote.hasAttribute('role')) this.setSummaryAccessibility(cartDrawerNote);
     // here the animation doesn't seem to always get triggered. A timeout seem to help
@@ -47,7 +59,7 @@ class CartDrawer extends HTMLElement {
       { once: true },
     );
 
-    document.body.classList.add('overflow-hidden');
+    document.body.classList.add('overflow-hidden', 'cart-drawer-open');
 
     // cart-drawer-items is a CartItems subclass that extends createViewEventElement.
     // Its `view-event-trigger="manual"` skips auto-dispatch on connect; we fire
@@ -57,8 +69,11 @@ class CartDrawer extends HTMLElement {
 
   close() {
     this.classList.remove('active');
+    this.cartLink?.setAttribute('aria-expanded', 'false');
+    this.cartLink?.removeAttribute('aria-label');
+    this.header?.classList.remove('cart-open');
     removeTrapFocus(this.activeElement);
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove('overflow-hidden', 'cart-drawer-open');
   }
 
   setSummaryAccessibility(cartDrawerNote) {

@@ -2587,7 +2587,9 @@ input[type='checkbox'] {
   width: 100%;
   display: block;
   position: absolute;
-  background: rgba(var(--color-foreground), 0.5);
+  backdrop-filter: blur(40px) saturate(65%) brightness(0.94);
+  /* background: rgba(var(--color-foreground), 0.5); */
+  background: rgba(214, 219, 224, 0.5);
 }
 
 details .header__icon-close {

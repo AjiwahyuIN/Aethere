@@ -7,6 +7,17 @@
 -%}
 
 {%- style -%}
+  #shopify-section-{{ section.id }} {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+  }
+
+  #shopify-section-{{ section.id }} ~ .shopify-section {
+    position: relative;
+    z-index: 1;
+  }
+
   #AethereHero-{{ section.id }} {
     padding: 14px;
   }
@@ -65,6 +76,11 @@
     font-family: var(--font-accent-family);
     font-style: italic;
     font-weight: 400;
+  }
+
+  #AethereHero-{{ section.id }} .aethere-hero__motion-word {
+    display: inline-block;
+    will-change: opacity, transform;
   }
 
   #AethereHero-{{ section.id }} .aethere-hero__copyright,
@@ -136,6 +152,12 @@
       right: 10px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    #AethereHero-{{ section.id }} .aethere-hero__motion-word {
+      will-change: auto;
+    }
+  }
 {%- endstyle -%}
 
 <div id="AethereHero-{{ section.id }}" class="aethere-hero">
@@ -167,10 +189,7 @@
       {%- endif -%}
     </div>
 
-    <h2 class="aethere-hero__heading">
-      {{- section.settings.heading_prefix | escape }} <em>{{ section.settings.heading_emphasis_1 | escape }}</em>
-      {{- ' ' -}}{{ section.settings.heading_middle | escape }} <em>{{ section.settings.heading_emphasis_2 | escape }}</em>
-    </h2>
+    <h2 class="aethere-hero__heading">{{ section.settings.heading }}</h2>
 
     <p class="aethere-hero__copyright">©{{ 'now' | date: '%Y' }}</p>
 
@@ -208,28 +227,11 @@
       "default": 8
     },
     {
-      "type": "text",
-      "id": "heading_prefix",
-      "label": "Heading prefix",
-      "default": "Clean"
-    },
-    {
-      "type": "text",
-      "id": "heading_emphasis_1",
-      "label": "First italic text",
-      "default": "skin —"
-    },
-    {
-      "type": "text",
-      "id": "heading_middle",
-      "label": "Heading middle",
-      "default": "starts"
-    },
-    {
-      "type": "text",
-      "id": "heading_emphasis_2",
-      "label": "Second italic text",
-      "default": "here."
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean <em>skin —</em> starts <em>here.</em>",
+      "info": "Use italic formatting for text that should use the accent font."
     },
     {
       "type": "text",
