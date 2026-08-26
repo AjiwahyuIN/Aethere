@@ -1,6 +1,14 @@
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'aethere-product-catalog.js' | asset_url }}" defer="defer"></script>
 
+{%- liquid
+  assign product_collection = section.settings.collection
+  assign has_collection_products = false
+  if product_collection != blank and product_collection.products.size > 0
+    assign has_collection_products = true
+  endif
+-%}
+
 {%- style -%}
   #AethereProducts-{{ section.id }} {
     background: {{ section.settings.background_color }};
@@ -97,6 +105,12 @@
   #AethereProducts-{{ section.id }} .aethere-products__search-input::placeholder {
     color: inherit;
     opacity: 0.6;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__search-input:focus,
+  #AethereProducts-{{ section.id }} .aethere-products__search-input:focus-visible {
+    box-shadow: none;
+    outline: none;
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__search-submit {
@@ -475,45 +489,81 @@
           >
             {{ section.settings.all_label }}
           </button>
-          {%- for index in (1..4) -%}
-            {%- assign filter_key = 'filter_' | append: index -%}
-            {%- assign filter_value = section.settings[filter_key] -%}
-            {%- if filter_value != blank -%}
-              <button
-                class="aethere-products__filter"
-                type="button"
-                data-product-filter="{{ filter_value | escape }}"
-                aria-pressed="false"
-              >
-                {{ filter_value }}
-              </button>
-            {%- endif -%}
-          {%- endfor -%}
+          {%- assign rendered_types = '|' -%}
+          {%- if has_collection_products -%}
+            {%- for product in product_collection.products limit: section.settings.products_to_show -%}
+              {%- liquid
+                assign filter_value = product.type | strip
+                assign filter_handle = filter_value | handleize
+                assign filter_marker = '|' | append: filter_handle | append: '|'
+              -%}
+              {%- if filter_value != blank -%}
+                {%- unless rendered_types contains filter_marker -%}
+                  <button
+                    class="aethere-products__filter"
+                    type="button"
+                    data-product-filter="{{ filter_value | escape }}"
+                    aria-pressed="false"
+                  >
+                    {{ filter_value }}
+                  </button>
+                  {%- assign rendered_types = rendered_types | append: filter_handle | append: '|' -%}
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign filter_value = block.settings.category | strip
+                assign filter_handle = filter_value | handleize
+                assign filter_marker = '|' | append: filter_handle | append: '|'
+              -%}
+              {%- if filter_value != blank -%}
+                {%- unless rendered_types contains filter_marker -%}
+                  <button
+                    class="aethere-products__filter"
+                    type="button"
+                    data-product-filter="{{ filter_value | escape }}"
+                    aria-pressed="false"
+                  >
+                    {{ filter_value }}
+                  </button>
+                  {%- assign rendered_types = rendered_types | append: filter_handle | append: '|' -%}
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
         </div>
       </div>
     </div>
   </header>
 
   <div class="aethere-products__grid" id="AethereProductGrid-{{ section.id }}">
-    {%- for block in section.blocks -%}
-      {%- liquid
-        case forloop.index
-          when 1
-            assign fallback_asset = 'aethere-product-yellow-signal.png'
-          when 2
-            assign fallback_asset = 'aethere-product-melagen.png'
-          when 3
-            assign fallback_asset = 'aethere-product-sun-stick.png'
-          when 4
-            assign fallback_asset = 'aethere-product-acnit.png'
-          when 5
-            assign fallback_asset = 'aethere-product-sun-serum.png'
-          else
-            assign fallback_asset = 'aethere-product-sensiend.png'
-        endcase
-      -%}
-      {% render 'aethere-product-card', block: block, section: section, fallback_asset: fallback_asset %}
-    {%- endfor -%}
+    {%- if has_collection_products -%}
+      {%- for product in product_collection.products limit: section.settings.products_to_show -%}
+        {% render 'aethere-product-card', card_product: product, section: section, card_id: product.id %}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          case forloop.index
+            when 1
+              assign fallback_asset = 'aethere-product-yellow-signal.png'
+            when 2
+              assign fallback_asset = 'aethere-product-melagen.png'
+            when 3
+              assign fallback_asset = 'aethere-product-sun-stick.png'
+            when 4
+              assign fallback_asset = 'aethere-product-acnit.png'
+            when 5
+              assign fallback_asset = 'aethere-product-sun-serum.png'
+            else
+              assign fallback_asset = 'aethere-product-sensiend.png'
+          endcase
+        -%}
+        {% render 'aethere-product-card', block: block, section: section, fallback_asset: fallback_asset, card_id: block.id %}
+      {%- endfor -%}
+    {%- endif -%}
 
     <p class="aethere-products__empty" data-product-empty hidden>{{ section.settings.empty_message }}</p>
   </div>
@@ -569,28 +619,25 @@
       "default": "All"
     },
     {
-      "type": "text",
-      "id": "filter_1",
-      "label": "Filter 1",
-      "default": "Cleanser"
+      "type": "collection",
+      "id": "collection",
+      "label": "Product collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "label": "Products to show",
+      "default": 6
     },
     {
       "type": "text",
-      "id": "filter_2",
-      "label": "Filter 2",
-      "default": "Serum"
-    },
-    {
-      "type": "text",
-      "id": "filter_3",
-      "label": "Filter 3",
-      "default": "Moisturizer"
-    },
-    {
-      "type": "text",
-      "id": "filter_4",
-      "label": "Filter 4",
-      "default": "Toner"
+      "id": "best_seller_tag",
+      "label": "Best seller product tag",
+      "default": "best-seller",
+      "info": "Products with this exact tag display the Best Seller badge."
     },
     {
       "type": "text",
@@ -626,20 +673,13 @@
   "blocks": [
     {
       "type": "product",
-      "name": "Product",
+      "name": "Fallback product",
       "limit": 12,
       "settings": [
         {
-          "type": "product",
-          "id": "product",
-          "label": "Shopify product",
-          "info": "Select a product to enable product links and Add to Cart."
-        },
-        {
           "type": "text",
           "id": "category",
-          "label": "Filter category",
-          "info": "Use the exact same spelling as one of the section filters."
+          "label": "Fallback category"
         },
         {
           "type": "checkbox",

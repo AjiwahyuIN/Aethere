@@ -85,7 +85,6 @@
         "product_1": {
           "type": "product",
           "settings": {
-            "product": "",
             "category": "Toner",
             "best_seller": false,
             "fallback_title": "Yellow <em>Signal Booster</em>",
@@ -96,7 +95,6 @@
         "product_2": {
           "type": "product",
           "settings": {
-            "product": "",
             "category": "Serum",
             "best_seller": true,
             "fallback_title": "Melagen <em>Ampoule</em>",
@@ -107,7 +105,6 @@
         "product_3": {
           "type": "product",
           "settings": {
-            "product": "",
             "category": "Moisturizer",
             "best_seller": false,
             "fallback_title": "Fordep <em>Sun Stick</em>",
@@ -118,7 +115,6 @@
         "product_4": {
           "type": "product",
           "settings": {
-            "product": "",
             "category": "Cleanser",
             "best_seller": false,
             "fallback_title": "Acnit <em>Ampoule</em>",
@@ -129,7 +125,6 @@
         "product_5": {
           "type": "product",
           "settings": {
-            "product": "",
             "category": "Serum",
             "best_seller": false,
             "fallback_title": "Fordep <em>Sun Serum</em>",
@@ -140,7 +135,6 @@
         "product_6": {
           "type": "product",
           "settings": {
-            "product": "",
             "category": "Serum",
             "best_seller": true,
             "fallback_title": "Sensiend <em>Ampoule</em>",
@@ -165,10 +159,9 @@
         "search_label": "Search",
         "filter_label": "Filter :",
         "all_label": "All",
-        "filter_1": "Cleanser",
-        "filter_2": "Serum",
-        "filter_3": "Moisturizer",
-        "filter_4": "Toner",
+        "collection": "all",
+        "products_to_show": 6,
+        "best_seller_tag": "best-seller",
         "best_seller_label": "Best Seller",
         "add_to_cart_label": "Add to Cart",
         "empty_message": "No products match your search.",

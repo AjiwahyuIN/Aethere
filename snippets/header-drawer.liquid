@@ -17,18 +17,17 @@
       class="header__icon header__icon--menu header__icon--summary link focus-inset"
       aria-label="{{ 'sections.header.menu' | t }}"
     >
-      <span>
-        <img
-          class="aethere-menu-icon"
-          src="{{ 'icon-aethere-menu.svg' | asset_url }}"
-          alt=""
-          width="24"
-          height="24"
-        >
-        {{- 'icon-close.svg' | inline_asset_content -}}
+      <span class="aethere-menu-toggle" aria-hidden="true">
+        <span class="aethere-menu-toggle__line"></span>
+        <span class="aethere-menu-toggle__line"></span>
+        <span class="aethere-menu-toggle__line"></span>
       </span>
-      <span class="aethere-menu-label" aria-hidden="true">{{ 'sections.header.menu' | t }}</span>
+      <span class="aethere-menu-label" aria-hidden="true">
+        <span class="aethere-menu-label__menu">{{ 'sections.header.menu' | t }}</span>
+        <span class="aethere-menu-label__close">{{ 'accessibility.close' | t }}</span>
+      </span>
     </summary>
+    <div class="aethere-menu-backdrop" aria-hidden="true"></div>
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">

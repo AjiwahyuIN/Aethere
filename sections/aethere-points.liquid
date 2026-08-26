@@ -54,6 +54,30 @@
       scroll-snap-align: start;
     }
   }
+
+  @media screen and (max-width: 749px) {
+    #AetherePoints-{{ section.id }} {
+      flex-direction: column;
+      gap: 0;
+      overflow-x: visible;
+      scroll-snap-type: none;
+      padding: 0;
+    }
+
+    #AetherePoints-{{ section.id }} .aethere-points__item {
+      flex: none;
+      min-height: 7.5rem;
+      padding-right: 0;
+      scroll-snap-align: none;
+      width: 100%;
+      padding-inline: 14px;
+    }
+
+    #AetherePoints-{{ section.id }} .aethere-points__item:not(:last-child) {
+      border-right: 0;
+      border-bottom: 0.8px solid #999;
+    }
+  }
 {%- endstyle -%}
 
 {%- if section.blocks.size > 0 -%}
