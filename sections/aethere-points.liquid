@@ -1,21 +1,44 @@
+<script src="{{ 'aethere-points-motion.js' | asset_url }}" defer="defer"></script>
+
 {%- style -%}
   #AetherePoints-{{ section.id }} {
     background: #fff;
     border-bottom: 0.8px solid #999;
-    border-top: 0.8px solid #999;
-    display: grid;
-    gap: 14px;
-    grid-template-columns: repeat({{ section.blocks.size }}, minmax(0, 1fr));
-    padding: 0 14px;
+    border-top: 0.8px solid transparent;
+    display: flex;
+    /* padding: 0 14px; */
+    position: relative;
+  }
+
+  #AetherePoints-{{ section.id }}::before {
+    background: #999;
+    content: '';
+    height: 0.8px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: -0.8px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #AetherePoints-{{ section.id }}.is-revealed::before {
+    transform: scaleX(1);
   }
 
   #AetherePoints-{{ section.id }} .aethere-points__item {
     align-items: flex-start;
     display: flex;
+    flex: 1 1 0;
     gap: 10px;
     justify-content: space-between;
+    min-width: 0;
     min-height: 75px;
-    padding: 14px 14px 14px 0;
+    padding: 14px 14px 14px 14px;
+    transition:
+      background-color 500ms ease,
+      flex-grow 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   #AetherePoints-{{ section.id }} .aethere-points__item:not(:last-child) {
@@ -31,6 +54,9 @@
     letter-spacing: -0.64px;
     line-height: 1.48;
     margin: 0;
+    transition:
+      opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
     text-transform: uppercase;
   }
 
@@ -38,7 +64,58 @@
     display: block;
     flex: 0 0 18px;
     height: 18px;
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
     width: 18px;
+  }
+
+  .js #AetherePoints-{{ section.id }}:not(.is-revealed) .aethere-points__text {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .js #AetherePoints-{{ section.id }}:not(.is-revealed) .aethere-points__icon {
+    opacity: 0;
+    transform: translateY(12px) rotate(-70deg) scale(0.8);
+  }
+
+  #AetherePoints-{{ section.id }}.is-revealed .aethere-points__text {
+    transition-delay: calc(var(--point-index) * 70ms + 120ms);
+  }
+
+  #AetherePoints-{{ section.id }}.is-revealed .aethere-points__icon {
+    transition-delay: calc(var(--point-index) * 70ms + 230ms);
+  }
+
+  #AetherePoints-{{ section.id }} .aethere-points__item.is-tapped {
+    /* background: #f3f1ed; */
+  }
+
+  #AetherePoints-{{ section.id }} .aethere-points__item.is-tapped .aethere-points__icon {
+    transform: rotate(90deg) scale(1.06);
+    transition-delay: 0ms;
+  }
+
+  @media screen and (min-width: 990px) {
+    #AetherePoints-{{ section.id }}.is-interacting .aethere-points__item {
+      flex-grow: 0.94;
+    }
+
+    #AetherePoints-{{ section.id }}.is-interacting .aethere-points__item.is-active {
+      /* background: #f3f1ed; */
+      flex-grow: 1.24;
+    }
+
+    #AetherePoints-{{ section.id }} .aethere-points__item.is-active .aethere-points__text {
+      transform: translateX(4px);
+      transition-delay: 0ms;
+    }
+
+    #AetherePoints-{{ section.id }} .aethere-points__item.is-active .aethere-points__icon {
+      transform: rotate(45deg);
+      transition-delay: 0ms;
+    }
   }
 
   @media screen and (max-width: 989px) {
@@ -79,18 +156,32 @@
       border-bottom: 0.8px solid #999;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    #AetherePoints-{{ section.id }}::before,
+    #AetherePoints-{{ section.id }} .aethere-points__item,
+    #AetherePoints-{{ section.id }} .aethere-points__text,
+    #AetherePoints-{{ section.id }} .aethere-points__icon {
+      transition: none;
+    }
+  }
 {%- endstyle -%}
 
 {%- if section.blocks.size > 0 -%}
   <div
     id="AetherePoints-{{ section.id }}"
     class="aethere-points"
+    data-aethere-points
     role="region"
     aria-label="{{ section.settings.accessibility_label | escape }}"
     tabindex="0"
   >
     {%- for block in section.blocks -%}
-      <article class="aethere-points__item" {{ block.shopify_attributes }}>
+      <article
+        class="aethere-points__item"
+        style="--point-index: {{ forloop.index0 }};"
+        {{ block.shopify_attributes }}
+      >
         <p class="aethere-points__text">{{ block.settings.text | escape | newline_to_br }}</p>
         <img
           class="aethere-points__icon"

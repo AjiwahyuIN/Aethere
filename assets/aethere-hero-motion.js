@@ -112,6 +112,106 @@
     );
   };
 
+  const setupStickyDepth = (hero) => {
+    hero?._aethereStickyDepthCleanup?.();
+    if (!hero) return;
+
+    const section = hero.closest('.shopify-section');
+    const frame = hero.querySelector('.aethere-hero__frame');
+    const overlay = hero.querySelector('.aethere-hero__depth-overlay');
+    const followingSection = section?.nextElementSibling;
+    if (!section || !frame || !overlay || !followingSection) return;
+
+    let animationFrame = null;
+
+    const updateDepth = () => {
+      animationFrame = null;
+      const frameBounds = frame.getBoundingClientRect();
+      const followingBounds = followingSection.getBoundingClientRect();
+      const overlap = Math.max(0, frameBounds.bottom - followingBounds.top);
+      const fadeDistance = Math.min(frameBounds.height * 0.32, 260);
+      const progress = fadeDistance > 0 ? Math.min(overlap / fadeDistance, 1) : 0;
+      const opacity = reduceMotion.matches && progress > 0 ? 0.24 : progress * 0.24;
+      overlay.style.opacity = opacity.toFixed(3);
+    };
+
+    const requestDepthUpdate = () => {
+      if (animationFrame !== null) return;
+      animationFrame = window.requestAnimationFrame(updateDepth);
+    };
+
+    window.addEventListener('scroll', requestDepthUpdate, { passive: true });
+    window.addEventListener('resize', requestDepthUpdate);
+    requestDepthUpdate();
+
+    hero._aethereStickyDepthCleanup = () => {
+      window.removeEventListener('scroll', requestDepthUpdate);
+      window.removeEventListener('resize', requestDepthUpdate);
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+      overlay.style.removeProperty('opacity');
+      delete hero._aethereStickyDepthCleanup;
+    };
+  };
+
+  const setupDirectionalFullscreen = (hero) => {
+    hero?._aethereFullscreenCleanup?.();
+    if (!hero) return;
+
+    let previousScrollY = window.scrollY;
+    let accumulatedDistance = 0;
+    let previousDirection = 0;
+    let animationFrame = null;
+
+    const setFullscreenState = (isFullscreen) => {
+      hero.classList.toggle('aethere-hero--fullscreen', isFullscreen);
+      if (isFullscreen) {
+        hero.style.setProperty('padding', '0px');
+      } else {
+        hero.style.removeProperty('padding');
+      }
+    };
+
+    const updateFullscreen = () => {
+      animationFrame = null;
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - previousScrollY;
+      const direction = Math.sign(delta);
+
+      if (direction !== 0) {
+        accumulatedDistance = direction === previousDirection ? accumulatedDistance + delta : delta;
+        previousDirection = direction;
+      }
+
+      if (currentScrollY <= 8) {
+        setFullscreenState(false);
+        accumulatedDistance = 0;
+      } else if (accumulatedDistance >= 18) {
+        setFullscreenState(true);
+        accumulatedDistance = 0;
+      } else if (accumulatedDistance <= -18) {
+        setFullscreenState(false);
+        accumulatedDistance = 0;
+      }
+
+      previousScrollY = currentScrollY;
+    };
+
+    const requestFullscreenUpdate = () => {
+      if (animationFrame !== null) return;
+      animationFrame = window.requestAnimationFrame(updateFullscreen);
+    };
+
+    window.addEventListener('scroll', requestFullscreenUpdate, { passive: true });
+    requestFullscreenUpdate();
+
+    hero._aethereFullscreenCleanup = () => {
+      window.removeEventListener('scroll', requestFullscreenUpdate);
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+      setFullscreenState(false);
+      delete hero._aethereFullscreenCleanup;
+    };
+  };
+
   const playHeroOnly = (hero) => {
     if (!hero || !window.gsap || reduceMotion.matches) return;
 
@@ -275,6 +375,8 @@
   const initialize = async () => {
     const preloader = document.querySelector(PRELOADER_SELECTOR);
     const hero = document.querySelector(HERO_SELECTOR);
+    setupStickyDepth(hero);
+    setupDirectionalFullscreen(hero);
 
     if (!preloader) {
       playHeroOnly(hero);
@@ -309,11 +411,15 @@
 
   document.addEventListener('shopify:section:load', (event) => {
     const hero = event.target.matches?.(HERO_SELECTOR) ? event.target : event.target.querySelector?.(HERO_SELECTOR);
+    setupStickyDepth(hero);
+    setupDirectionalFullscreen(hero);
     playHeroOnly(hero);
   });
 
   document.addEventListener('shopify:section:unload', (event) => {
     const hero = event.target.matches?.(HERO_SELECTOR) ? event.target : event.target.querySelector?.(HERO_SELECTOR);
+    hero?._aethereStickyDepthCleanup?.();
+    hero?._aethereFullscreenCleanup?.();
     hero?._aethereHeroMotion?.revert();
   });
 })();

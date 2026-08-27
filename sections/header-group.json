@@ -29,7 +29,7 @@
         "wordmark_text": "Aeth<em>eré</em>",
         "menu": "main-menu",
         "menu_type_desktop": "drawer",
-        "sticky_header_type": "on-scroll-up",
+        "sticky_header_type": "always",
         "show_line_separator": true,
         "enable_country_selector": true,
         "enable_language_selector": true,

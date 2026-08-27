@@ -1,0 +1,96 @@
+aethere-product-catalog .aethere-interactive {
+  --aethere-interaction-x: 0px;
+  --aethere-interaction-y: 0px;
+  --aethere-interaction-scale: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  aethere-product-catalog .aethere-interactive {
+    translate: var(--aethere-interaction-x) var(--aethere-interaction-y);
+    scale: var(--aethere-interaction-scale);
+    transition:
+      translate 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  aethere-product-catalog .aethere-interactive.is-aethere-hovering {
+    --aethere-interaction-scale: 1.012;
+    transition-duration: 110ms, 260ms;
+    will-change: translate, scale;
+  }
+
+  aethere-product-catalog .aethere-interactive--link {
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(currentColor, currentColor);
+    background-position: 50% 100%, 50% 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px, 0 1px;
+    transition:
+      background-position 480ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-size 480ms cubic-bezier(0.16, 1, 0.3, 1),
+      translate 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  aethere-product-catalog .aethere-interactive--link.is-aethere-hovering {
+    background-position: 0 100%, 100% 100%;
+    background-size: calc(50% - 0.2rem) 1px, calc(50% - 0.2rem) 1px;
+    transition-duration: 420ms, 420ms, 110ms, 260ms;
+  }
+
+  aethere-product-catalog .aethere-interactive--button {
+    outline: 1px solid transparent;
+    outline-offset: 0.7rem;
+    transition:
+      outline-color 380ms ease,
+      outline-offset 480ms cubic-bezier(0.16, 1, 0.3, 1),
+      translate 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  aethere-product-catalog .aethere-interactive--button.is-aethere-hovering {
+    outline-color: color-mix(in srgb, currentColor 28%, transparent);
+    outline-offset: 0.2rem;
+    transition-duration: 220ms, 360ms, 110ms, 260ms;
+  }
+
+  aethere-product-catalog .aethere-interactive--icon > svg,
+  aethere-product-catalog .aethere-interactive--icon > img,
+  aethere-product-catalog .aethere-interactive--icon > .svg-wrapper,
+  aethere-product-catalog .aethere-interactive--icon .icon {
+    rotate: 0deg;
+    transition: rotate 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  aethere-product-catalog .aethere-interactive--icon.is-aethere-hovering > svg,
+  aethere-product-catalog .aethere-interactive--icon.is-aethere-hovering > img,
+  aethere-product-catalog .aethere-interactive--icon.is-aethere-hovering > .svg-wrapper,
+  aethere-product-catalog .aethere-interactive--icon.is-aethere-hovering .icon {
+    rotate: 7deg;
+  }
+}
+
+aethere-product-catalog .aethere-interactive.is-aethere-pressing:not(:disabled):not([aria-disabled='true']) {
+  --aethere-interaction-scale: 0.975;
+  transition-duration: 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  aethere-product-catalog .aethere-interactive {
+    --aethere-interaction-x: 0px !important;
+    --aethere-interaction-y: 0px !important;
+    --aethere-interaction-scale: 1 !important;
+    translate: none !important;
+    scale: 1 !important;
+  }
+
+  aethere-product-catalog .aethere-interactive--icon > svg,
+  aethere-product-catalog .aethere-interactive--icon > img,
+  aethere-product-catalog .aethere-interactive--icon > .svg-wrapper,
+  aethere-product-catalog .aethere-interactive--icon .icon {
+    rotate: 0deg !important;
+    transition: none !important;
+  }
+}

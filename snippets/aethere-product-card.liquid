@@ -113,12 +113,24 @@
     </div>
 
     {%- if card_product != blank and needs_options -%}
-      <a class="aethere-products__button" href="{{ card_product.url }}">
+      <a
+        class="aethere-products__button"
+        href="{{ card_product.url }}"
+        data-aethere-letter-hover
+        data-no-aethere-hover
+      >
         {{ 'products.product.choose_options' | t }}
       </a>
     {%- elsif card_product != blank -%}
       <product-form data-section-id="{{ section.id }}">
         {%- form 'product', card_product, id: product_form_id, class: 'aethere-products__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          {%- capture cart_button_label -%}
+            {%- if card_product.selected_or_first_available_variant.available -%}
+              {{- 'products.product.add_to_cart' | t -}}
+            {%- else -%}
+              {{- 'products.product.sold_out' | t -}}
+            {%- endif -%}
+          {%- endcapture -%}
           <input
             type="hidden"
             name="id"
@@ -132,16 +144,29 @@
             name="add"
             aria-live="polite"
             data-sold-out-message="true"
+            data-aethere-cart-motion
+            data-no-aethere-hover
             {% unless card_product.selected_or_first_available_variant.available %}disabled{% endunless %}
           >
-            <span>
-              {%- if card_product.selected_or_first_available_variant.available -%}
-                {{ 'products.product.add_to_cart' | t }}
-              {%- else -%}
-                {{ 'products.product.sold_out' | t }}
-              {%- endif -%}
+            <span class="aethere-products__button-label" data-label="{{ cart_button_label | escape }}">
+              <span class="aethere-products__button-label-text">{{ cart_button_label }}</span>
             </span>
             <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+            <span class="aethere-cart-motion aethere-cart-motion--hover" aria-hidden="true">
+              <span style="--cart-letter-index: 0; --cart-letter-x: -14px; --cart-letter-y: 6px;">A</span>
+              <span style="--cart-letter-index: 1; --cart-letter-x: 8px; --cart-letter-y: -7px;">e</span>
+              <span style="--cart-letter-index: 2; --cart-letter-x: -7px; --cart-letter-y: 9px;">t</span>
+              <span style="--cart-letter-index: 3; --cart-letter-x: 12px; --cart-letter-y: -5px;">h</span>
+              <span style="--cart-letter-index: 4; --cart-letter-x: -9px; --cart-letter-y: -8px;">e</span>
+              <span style="--cart-letter-index: 5; --cart-letter-x: 7px; --cart-letter-y: 8px;">r</span>
+              <span style="--cart-letter-index: 6; --cart-letter-x: 13px; --cart-letter-y: -6px;">e</span>
+            </span>
+            <span
+              class="aethere-cart-motion aethere-cart-motion--loading"
+              aria-hidden="true"
+              data-aethere-loading-label="{{ section.settings.button_loading_label | escape }}"
+            ></span>
+            <span class="aethere-cart-motion__success" aria-hidden="true">{{ section.settings.added_label }}</span>
             {%- render 'loading-spinner' -%}
           </button>
         {%- endform -%}

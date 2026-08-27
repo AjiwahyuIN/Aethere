@@ -1,3 +1,4 @@
+<script src="{{ 'aethere-cart-button-motion.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'aethere-product-catalog.js' | asset_url }}" defer="defer"></script>
 
@@ -143,7 +144,7 @@
     display: flex;
     gap: 1rem;
     min-width: 0;
-    overflow-x: auto;
+    overflow-x: visible;
     padding: 0.1rem;
     scrollbar-width: none;
   }
@@ -163,9 +164,43 @@
     font-size: 1.6rem;
     letter-spacing: -0.04em;
     padding: 0.8rem 2.2rem 1rem;
+    transition:
+      background-color 350ms ease,
+      border-color 350ms ease,
+      color 350ms ease,
+      transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #AethereProducts-{{ section.id }} [data-aethere-letter-hover] {
+    isolation: isolate;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-letter-hover__label {
+    display: inline-block;
+    transition:
+      opacity 220ms ease,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-letter-hover__motion {
+    align-items: center;
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 240ms ease;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-letter-hover__motion > span {
+    display: inline-block;
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__filter.is-active {
+    background: rgba(255, 255, 255, 0.72);
     border-color: rgba(0, 0, 0, 0.2);
     color: #000;
     font-weight: 500;
@@ -175,6 +210,7 @@
     display: grid;
     gap: 1.6rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: relative;
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__card {
@@ -182,6 +218,10 @@
     flex-direction: column;
     gap: 1.6rem;
     min-width: 0;
+    transition:
+      opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--product-index) * 80ms);
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__card[hidden] {
@@ -198,11 +238,26 @@
     position: relative;
   }
 
+  #AethereProducts-{{ section.id }} .aethere-products__media::after {
+    background: radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.52), transparent 58%);
+    content: '';
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transform: scale(0.82);
+    transition:
+      opacity 650ms ease,
+      transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   #AethereProducts-{{ section.id }} .aethere-products__image-link {
     align-items: center;
     display: flex;
     height: 100%;
     justify-content: center;
+    position: relative;
+    z-index: 1;
     width: 100%;
   }
 
@@ -212,7 +267,7 @@
     height: 64%;
     max-width: 52%;
     object-fit: contain;
-    transition: transform 240ms ease;
+    transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
     width: auto;
   }
 
@@ -221,7 +276,12 @@
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__card:hover .aethere-products__image {
-    transform: translateY(-0.5rem);
+    transform: translateY(-1rem) rotate(1.5deg) scale(1.035);
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__card:hover .aethere-products__media::after {
+    opacity: 1;
+    transform: scale(1);
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__placeholder {
@@ -244,6 +304,7 @@
     right: 1.6rem;
     text-transform: uppercase;
     top: 1.6rem;
+    z-index: 2;
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__badge img {
@@ -269,6 +330,11 @@
     display: flex;
     gap: 1.6rem;
     justify-content: space-between;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__card:hover .aethere-products__title-row {
+    transform: translateX(4px);
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__title,
@@ -332,8 +398,8 @@
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__button:hover:not(:disabled) {
-    background: #000;
-    color: #fff;
+    background: transparent;
+    color: inherit;
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__button:disabled {
@@ -344,6 +410,313 @@
   #AethereProducts-{{ section.id }} .aethere-products__button .loading__spinner {
     right: 1.6rem;
     position: absolute;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__button[data-aethere-cart-motion] {
+    --cart-button-x: 50%;
+    --cart-button-y: 50%;
+    --cart-button-shift-x: 0px;
+    --cart-button-shift-y: 0px;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__button[data-aethere-cart-motion]::before {
+    aspect-ratio: 1;
+    background: #000;
+    border-radius: 50%;
+    content: '';
+    left: var(--cart-button-x);
+    pointer-events: none;
+    position: absolute;
+    top: var(--cart-button-y);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    width: 165%;
+    z-index: -1;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__button[data-aethere-cart-motion].is-aethere-loading,
+  #AethereProducts-{{ section.id }} .aethere-products__button[data-aethere-cart-motion].is-added {
+    background: transparent;
+    color: #fff;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__button[data-aethere-cart-motion].is-aethere-loading::before,
+  #AethereProducts-{{ section.id }} .aethere-products__button[data-aethere-cart-motion].is-added::before {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__button-label {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    transition:
+      opacity 220ms ease,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__button-label-text {
+    grid-area: 1 / 1;
+    transition: opacity 180ms ease;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-cart-motion,
+  #AethereProducts-{{ section.id }} .aethere-cart-motion__success {
+    align-items: center;
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition:
+      opacity 240ms ease,
+      transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-cart-motion > span {
+    display: inline-block;
+    opacity: 0.7;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-cart-motion > span:nth-child(n + 5) {
+    font-family: var(--font-accent-family);
+    font-style: italic;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #AethereProducts-{{ section.id }} [data-aethere-letter-hover]:hover .aethere-letter-hover__label {
+      opacity: 0;
+      transform: scaleX(0.35);
+    }
+
+    #AethereProducts-{{ section.id }} [data-aethere-letter-hover]:hover .aethere-letter-hover__motion {
+      opacity: 1;
+    }
+
+    #AethereProducts-{{ section.id }} [data-aethere-letter-hover]:hover .aethere-letter-hover__motion > span {
+      animation: aethere-cart-button-hover 1450ms cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+      animation-delay: calc(var(--cart-letter-index) * -95ms);
+    }
+
+    #AethereProducts-{{ section.id }}
+      .aethere-products__button[data-aethere-cart-motion]:hover:not(:disabled):not(.is-aethere-loading):not(.is-transferring):not(.is-added)
+      .aethere-products__button-label {
+      opacity: 0;
+      transform: scaleX(0.35);
+    }
+
+    #AethereProducts-{{ section.id }}
+      .aethere-products__button[data-aethere-cart-motion]:hover:not(:disabled):not(.is-aethere-loading):not(.is-transferring):not(.is-added)
+      .aethere-cart-motion--hover {
+      opacity: 1;
+    }
+
+    #AethereProducts-{{ section.id }}
+      .aethere-products__button[data-aethere-cart-motion]:hover:not(:disabled):not(.is-aethere-loading):not(.is-transferring):not(.is-added)
+      .aethere-cart-motion--hover
+      > span {
+      animation: aethere-cart-button-hover 1450ms cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+      animation-delay: calc(var(--cart-letter-index) * -95ms);
+    }
+  }
+
+  #AethereProducts-{{ section.id }} .is-aethere-loading .aethere-products__button-label {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+
+  #AethereProducts-{{ section.id }} .is-aethere-loading .aethere-cart-motion--loading {
+    opacity: 1;
+  }
+
+  #AethereProducts-{{ section.id }} .is-aethere-loading .aethere-cart-motion--hover {
+    opacity: 0;
+  }
+
+  #AethereProducts-{{ section.id }} .is-aethere-loading .aethere-cart-motion--loading > span {
+    animation: aethere-cart-button-collapse 760ms cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+    animation-delay: calc(var(--cart-letter-index) * -72ms);
+  }
+
+  #AethereProducts-{{ section.id }} .is-transferring .aethere-cart-motion {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+
+  #AethereProducts-{{ section.id }} .is-added .aethere-products__button-label,
+  #AethereProducts-{{ section.id }} .is-added .aethere-cart-motion {
+    opacity: 0;
+  }
+
+  #AethereProducts-{{ section.id }} .is-added .aethere-cart-motion__success {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  #AethereProducts-{{ section.id }} .is-motion-error {
+    animation: aethere-cart-button-error 420ms ease both;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__button[data-aethere-cart-motion] .loading__spinner {
+    display: none;
+  }
+
+  .aethere-cart-transfer-dot {
+    background: #000;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+    height: 12px;
+    pointer-events: none;
+    position: fixed;
+    width: 12px;
+    z-index: 100000;
+  }
+
+  @keyframes aethere-cart-button-collapse {
+    0% {
+      opacity: 0.42;
+      transform: translate(0, 0) rotate(0deg) scale(0.9);
+    }
+    52% {
+      opacity: 1;
+      transform: translate(var(--cart-letter-x), var(--cart-letter-y)) rotate(4deg) scale(1.08);
+    }
+    100% {
+      opacity: 0.78;
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes aethere-cart-button-hover {
+    0% {
+      opacity: 0.62;
+      text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      transform: translate(0, 0) scale(0.92);
+    }
+    48% {
+      opacity: 1;
+      text-shadow:
+        0 0 0.35rem rgba(0, 0, 0, 0.38),
+        0 0 1.1rem rgba(0, 0, 0, 0.2),
+        0 0 2rem rgba(255, 255, 255, 0.92);
+      transform: translate(var(--cart-letter-x), var(--cart-letter-y)) scale(1.12);
+    }
+    100% {
+      opacity: 0.82;
+      text-shadow:
+        0 0 0.55rem rgba(0, 0, 0, 0.24),
+        0 0 1.5rem rgba(255, 255, 255, 0.75);
+      transform: translate(0, 0) scale(1);
+    }
+  }
+
+  @keyframes aethere-cart-button-error {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    30% {
+      transform: translateX(-5px);
+    }
+    65% {
+      transform: translateX(4px);
+    }
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__loader {
+    align-items: flex-start;
+    backdrop-filter: blur(5px);
+    background: {{ section.settings.background_color }};
+    background: color-mix(in srgb, {{ section.settings.background_color }} 88%, transparent);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding-top: clamp(7rem, 13vw, 15rem);
+    position: absolute;
+    z-index: 8;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__loader[hidden] {
+    display: none;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__loader-word {
+    align-items: baseline;
+    color: inherit;
+    display: flex;
+    font-family: var(--font-body-family);
+    font-size: clamp(3.6rem, 5vw, 7.2rem);
+    font-weight: 400;
+    letter-spacing: -0.07em;
+    line-height: 1;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__loader-letter {
+    animation: aethere-product-letter-drift 720ms cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+    animation-delay: calc(var(--loader-index) * -85ms);
+    display: inline-block;
+    transform-origin: center;
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__loader-letter:nth-child(n + 5) {
+    font-family: var(--font-accent-family);
+    font-style: italic;
+  }
+
+  @keyframes aethere-product-letter-drift {
+    0% {
+      opacity: 0.45;
+      transform: translate(0, 0) rotate(0deg) scale(0.92);
+    }
+    55% {
+      opacity: 1;
+      transform: translate(var(--loader-x), var(--loader-y)) rotate(var(--loader-rotate)) scale(1.06);
+    }
+    100% {
+      opacity: 0.72;
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+  }
+
+  #AethereProducts-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-products__header > * {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__header > * {
+    transition:
+      opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__header > :nth-child(2) {
+    transition-delay: 180ms;
+  }
+
+  #AethereProducts-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-products__card {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+
+  #AethereProducts-{{ section.id }} .aethere-products__card.is-result-entering {
+    animation: aethere-product-result-in 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--result-index) * 65ms);
+  }
+
+  @keyframes aethere-product-result-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 
   #AethereProducts-{{ section.id }} .aethere-products__empty {
@@ -363,6 +736,12 @@
     position: absolute;
     white-space: nowrap;
     width: 1px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #AethereProducts-{{ section.id }} .aethere-products__filter:hover {
+      transform: translateY(-2px);
+    }
   }
 
   @media screen and (max-width: 989px) {
@@ -435,6 +814,56 @@
       font-size: 2rem;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    #AethereProducts-{{ section.id }} .aethere-products__header > *,
+    #AethereProducts-{{ section.id }} .aethere-products__card,
+    #AethereProducts-{{ section.id }} .aethere-products__image,
+    #AethereProducts-{{ section.id }} .aethere-products__media::after,
+    #AethereProducts-{{ section.id }} .aethere-products__title-row,
+    #AethereProducts-{{ section.id }} .aethere-products__filter {
+      animation: none;
+      transition: none;
+    }
+
+    #AethereProducts-{{ section.id }} .aethere-products__loader-letter,
+    #AethereProducts-{{ section.id }} .aethere-cart-motion > span,
+    #AethereProducts-{{ section.id }} .aethere-letter-hover__motion > span,
+    #AethereProducts-{{ section.id }} .is-motion-error {
+      animation: none;
+    }
+
+    #AethereProducts-{{ section.id }} .aethere-products__button[data-aethere-cart-motion]::before,
+    #AethereProducts-{{ section.id }} .aethere-products__button-label,
+    #AethereProducts-{{ section.id }} .aethere-products__button-label::before,
+    #AethereProducts-{{ section.id }} .aethere-products__button-label::after,
+    #AethereProducts-{{ section.id }} .aethere-cart-motion,
+    #AethereProducts-{{ section.id }} .aethere-cart-motion__success {
+      transition: none;
+    }
+
+    #AethereProducts-{{ section.id }}
+      .aethere-products__button[data-aethere-cart-motion]:hover:not(.is-aethere-loading):not(.is-transferring):not(.is-added)
+      .aethere-products__button-label {
+      opacity: 1;
+      transform: none;
+    }
+
+    #AethereProducts-{{ section.id }}
+      .aethere-products__button[data-aethere-cart-motion]:hover:not(.is-aethere-loading):not(.is-transferring):not(.is-added)
+      .aethere-cart-motion--hover {
+      opacity: 0;
+    }
+
+    #AethereProducts-{{ section.id }} [data-aethere-letter-hover]:hover .aethere-letter-hover__label {
+      opacity: 1;
+      transform: none;
+    }
+
+    #AethereProducts-{{ section.id }} [data-aethere-letter-hover]:hover .aethere-letter-hover__motion {
+      opacity: 0;
+    }
+  }
 {%- endstyle -%}
 
 <aethere-product-catalog
@@ -485,6 +914,8 @@
             class="aethere-products__filter is-active"
             type="button"
             data-product-filter="all"
+            data-aethere-letter-hover
+            data-no-aethere-hover
             aria-pressed="true"
           >
             {{ section.settings.all_label }}
@@ -503,6 +934,8 @@
                     class="aethere-products__filter"
                     type="button"
                     data-product-filter="{{ filter_value | escape }}"
+                    data-aethere-letter-hover
+                    data-no-aethere-hover
                     aria-pressed="false"
                   >
                     {{ filter_value }}
@@ -524,6 +957,8 @@
                     class="aethere-products__filter"
                     type="button"
                     data-product-filter="{{ filter_value | escape }}"
+                    data-aethere-letter-hover
+                    data-no-aethere-hover
                     aria-pressed="false"
                   >
                     {{ filter_value }}
@@ -539,6 +974,52 @@
   </header>
 
   <div class="aethere-products__grid" id="AethereProductGrid-{{ section.id }}">
+    <div
+      class="aethere-products__loader"
+      role="status"
+      aria-label="{{ section.settings.loading_label | escape }}"
+      data-product-loader
+      hidden
+    >
+      <span class="aethere-products__loader-word" aria-hidden="true">
+        <span
+          class="aethere-products__loader-letter"
+          style="--loader-index: 0; --loader-x: -12px; --loader-y: 8px; --loader-rotate: -8deg;"
+          >A</span
+        >
+        <span
+          class="aethere-products__loader-letter"
+          style="--loader-index: 1; --loader-x: 7px; --loader-y: -10px; --loader-rotate: 6deg;"
+          >e</span
+        >
+        <span
+          class="aethere-products__loader-letter"
+          style="--loader-index: 2; --loader-x: -5px; --loader-y: 12px; --loader-rotate: -5deg;"
+          >t</span
+        >
+        <span
+          class="aethere-products__loader-letter"
+          style="--loader-index: 3; --loader-x: 10px; --loader-y: -6px; --loader-rotate: 7deg;"
+          >h</span
+        >
+        <span
+          class="aethere-products__loader-letter"
+          style="--loader-index: 4; --loader-x: -8px; --loader-y: -9px; --loader-rotate: -7deg;"
+          >e</span
+        >
+        <span
+          class="aethere-products__loader-letter"
+          style="--loader-index: 5; --loader-x: 6px; --loader-y: 11px; --loader-rotate: 5deg;"
+          >r</span
+        >
+        <span
+          class="aethere-products__loader-letter"
+          style="--loader-index: 6; --loader-x: 12px; --loader-y: -7px; --loader-rotate: 8deg;"
+          >e</span
+        >
+      </span>
+    </div>
+
     {%- if has_collection_products -%}
       {%- for product in product_collection.products limit: section.settings.products_to_show -%}
         {% render 'aethere-product-card', card_product: product, section: section, card_id: product.id %}
@@ -561,7 +1042,12 @@
               assign fallback_asset = 'aethere-product-sensiend.png'
           endcase
         -%}
-        {% render 'aethere-product-card', block: block, section: section, fallback_asset: fallback_asset, card_id: block.id %}
+        {% render 'aethere-product-card',
+          block: block,
+          section: section,
+          fallback_asset: fallback_asset,
+          card_id: block.id
+        %}
       {%- endfor -%}
     {%- endif -%}
 
@@ -608,6 +1094,12 @@
     },
     {
       "type": "text",
+      "id": "loading_label",
+      "label": "Loading accessibility label",
+      "default": "Updating products"
+    },
+    {
+      "type": "text",
       "id": "filter_label",
       "label": "Filter label",
       "default": "Filter :"
@@ -650,6 +1142,18 @@
       "id": "add_to_cart_label",
       "label": "Fallback button label",
       "default": "Add to Cart"
+    },
+    {
+      "type": "text",
+      "id": "button_loading_label",
+      "label": "Add to cart loading label",
+      "default": "WAIT"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Added state label",
+      "default": "Added"
     },
     {
       "type": "text",

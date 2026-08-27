@@ -8,6 +8,8 @@
   endif
 -%}
 
+<script src="{{ 'aethere-ingredients-motion.js' | asset_url }}" defer="defer"></script>
+
 {%- style -%}
   #AethereIngredients-{{ section.id }} {
     padding: 14px;
@@ -40,6 +42,19 @@
     object-fit: cover;
   }
 
+  #AethereIngredients-{{ section.id }} .aethere-ingredients__background {
+    transform: translate3d(
+        var(--ingredients-background-x, 0),
+        var(--ingredients-background-y, 0),
+        0
+      )
+      scale(1.025);
+    transition:
+      filter 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 1000ms ease,
+      transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   #AethereIngredients-{{ section.id }} .aethere-ingredients__texture {
     z-index: -2;
     opacity: 0.055;
@@ -53,6 +68,9 @@
     width: min(370px, 100%);
     flex-direction: column;
     gap: 16px;
+    transition:
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__eyebrow {
@@ -97,6 +115,14 @@
     display: block;
   }
 
+  #AethereIngredients-{{ section.id }} .aethere-ingredients__motion-word {
+    display: inline-block;
+    transition:
+      opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(180ms + var(--ingredient-word-index) * 105ms);
+  }
+
   #AethereIngredients-{{ section.id }} .aethere-ingredients__main-visual {
     position: absolute;
     z-index: 0;
@@ -105,6 +131,15 @@
     width: min(30.6%, 432px);
     height: 106%;
     filter: drop-shadow(10px 20px 38px rgba(0, 0, 0, 0.14));
+    transform: translate3d(
+      var(--ingredients-visual-x, 0),
+      calc(var(--ingredients-visual-y, 0px) + var(--ingredients-scroll-y, 0px)),
+      0
+    );
+    transition:
+      filter 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 900ms ease,
+      transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__main-image {
@@ -128,6 +163,17 @@
     gap: 10px;
     width: 260px;
     pointer-events: auto;
+    transform: translate3d(
+      var(--ingredients-callout-x, 0),
+      var(--ingredients-callout-y, 0),
+      0
+    );
+    transition:
+      filter 600ms ease,
+      opacity 650ms ease,
+      transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(310ms + var(--ingredient-index) * 135ms);
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__callout:nth-child(1) {
@@ -150,6 +196,10 @@
     width: 16px;
     height: 16px;
     margin-top: 12px;
+    transition:
+      filter 650ms ease,
+      rotate 700ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      scale 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__callout-title {
@@ -178,6 +228,10 @@
     left: 32px;
     width: 190px;
     color: #000;
+    transition:
+      opacity 850ms ease,
+      transform 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 540ms;
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__card-media {
@@ -198,7 +252,9 @@
     max-height: 150px;
     object-fit: contain;
     filter: drop-shadow(10px 20px 38px rgba(0, 0, 0, 0.16));
-    transition: transform 220ms ease;
+    transition:
+      filter 700ms ease,
+      transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__card-image--fallback {
@@ -208,7 +264,8 @@
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__card:hover .aethere-ingredients__card-image {
-    transform: translateY(-4px);
+    filter: drop-shadow(14px 28px 42px rgba(0, 0, 0, 0.22));
+    transform: translateY(-8px) rotate(1.5deg) scale(1.035);
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__card-content {
@@ -247,6 +304,69 @@
     display: block;
     width: 38px;
     height: 38px;
+    transition:
+      filter 500ms ease,
+      transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  #AethereIngredients-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-ingredients__background {
+    filter: blur(7px);
+    opacity: 0.45;
+    transform: scale(1.075);
+  }
+
+  #AethereIngredients-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-ingredients__header {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  #AethereIngredients-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-ingredients__motion-word {
+    opacity: 0;
+    transform: translateY(85%) rotate(2deg);
+  }
+
+  #AethereIngredients-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-ingredients__main-visual {
+    filter: blur(8px) drop-shadow(10px 20px 38px rgba(0, 0, 0, 0.08));
+    opacity: 0;
+    transform: translate3d(0, 64px, 0) scale(0.94);
+  }
+
+  #AethereIngredients-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-ingredients__callout {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  #AethereIngredients-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-ingredients__card {
+    opacity: 0;
+    transform: translateY(36px) scale(0.97);
+  }
+
+  #AethereIngredients-{{ section.id }}.is-motion-settled .aethere-ingredients__callout,
+  #AethereIngredients-{{ section.id }}.is-motion-settled .aethere-ingredients__card {
+    transition-delay: 0ms;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #AethereIngredients-{{ section.id }}.is-callout-focused
+      .aethere-ingredients__callout:not(.is-active) {
+      filter: blur(0.55px);
+      opacity: 0.42;
+    }
+
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__callout.is-active {
+      translate: 0 -5px;
+    }
+
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__callout.is-active .aethere-ingredients__callout-icon {
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 5px rgba(0, 0, 0, 0.34));
+      rotate: 45deg;
+      scale: 1.15;
+    }
+
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__card-button:hover .aethere-ingredients__card-arrow {
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+      transform: rotate(45deg) scale(0.92);
+    }
   }
 
   #AethereIngredients-{{ section.id }} .aethere-ingredients__card-button:focus-visible {
@@ -373,9 +493,24 @@
       width: 100%;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__background,
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__header,
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__motion-word,
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__main-visual,
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__callout,
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__callout-icon,
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__card,
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__card-image,
+    #AethereIngredients-{{ section.id }} .aethere-ingredients__card-arrow {
+      animation: none;
+      transition: none;
+    }
+  }
 {%- endstyle -%}
 
-<section id="AethereIngredients-{{ section.id }}" class="aethere-ingredients">
+<section id="AethereIngredients-{{ section.id }}" class="aethere-ingredients" data-aethere-ingredients>
   <div class="aethere-ingredients__panel">
     {%- if section.settings.background_image != blank -%}
       {%- assign background_height = section.settings.background_image.width
@@ -459,7 +594,11 @@
     {%- if section.blocks.size > 0 -%}
       <div class="aethere-ingredients__callouts">
         {%- for block in section.blocks -%}
-          <article class="aethere-ingredients__callout" {{ block.shopify_attributes }}>
+          <article
+            class="aethere-ingredients__callout"
+            style="--ingredient-index: {{ forloop.index0 }};"
+            {{ block.shopify_attributes }}
+          >
             <img
               class="aethere-ingredients__callout-icon"
               src="{{ 'icon-aethere-ingredient.svg' | asset_url }}"
