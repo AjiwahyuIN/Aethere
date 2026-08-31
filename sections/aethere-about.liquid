@@ -225,7 +225,101 @@
   }
 
   #AethereAbout-{{ section.id }} a.aethere-about__link:hover {
-    text-decoration-thickness: 2px;
+    text-decoration: none;
+  }
+
+  #AethereAbout-{{ section.id }} a.aethere-about__link {
+    display: inline-grid;
+    isolation: isolate;
+    position: relative;
+    text-decoration: none;
+  }
+
+  #AethereAbout-{{ section.id }} a.aethere-about__link::after {
+    background: currentColor;
+    bottom: -0.2em;
+    content: '';
+    height: 1px;
+    left: 0;
+    position: absolute;
+    transform: scaleX(1);
+    transform-origin: center;
+    width: 100%;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__link-label,
+  #AethereAbout-{{ section.id }} .aethere-about__link-motion {
+    grid-area: 1 / 1;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__link-label {
+    transition:
+      opacity 220ms ease,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__link-motion {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+
+  #AethereAbout-{{ section.id }} .aethere-about__link-motion > span {
+    display: inline-block;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #AethereAbout-{{ section.id }} a.aethere-about__link:hover::after {
+      animation: aethere-about-link-line 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #AethereAbout-{{ section.id }} a.aethere-about__link:hover .aethere-about__link-label {
+      opacity: 0;
+      transform: scaleX(0.3);
+    }
+
+    #AethereAbout-{{ section.id }} a.aethere-about__link:hover .aethere-about__link-motion {
+      opacity: 1;
+    }
+
+    #AethereAbout-{{ section.id }} a.aethere-about__link:hover .aethere-about__link-motion > span {
+      animation: aethere-about-link-letter 1450ms cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+      animation-delay: calc(var(--about-link-index) * -90ms);
+    }
+  }
+
+  @keyframes aethere-about-link-line {
+    0%,
+    100% {
+      transform: scaleX(1);
+    }
+    38% {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes aethere-about-link-letter {
+    0% {
+      opacity: 0.6;
+      text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      transform: translate(0, 0) scale(0.92);
+    }
+    48% {
+      opacity: 1;
+      text-shadow:
+        0 0 0.35rem rgba(0, 0, 0, 0.34),
+        0 0 1.1rem rgba(0, 0, 0, 0.18),
+        0 0 2rem rgba(255, 255, 255, 0.9);
+      transform: translate(var(--about-link-x), var(--about-link-y)) scale(1.1);
+    }
+    100% {
+      opacity: 0.82;
+      text-shadow: 0 0 0.6rem rgba(0, 0, 0, 0.2);
+      transform: translate(0, 0) scale(1);
+    }
   }
 
   #AethereAbout-{{ section.id }}.is-motion-ready:not(.is-revealed) .aethere-about__eyebrow,
@@ -342,8 +436,24 @@
     #AethereAbout-{{ section.id }} .aethere-about__line,
     #AethereAbout-{{ section.id }} .aethere-about__image,
     #AethereAbout-{{ section.id }} .aethere-about__image-meta,
-    #AethereAbout-{{ section.id }} .aethere-about__text {
+    #AethereAbout-{{ section.id }} .aethere-about__text,
+    #AethereAbout-{{ section.id }} .aethere-about__link-label,
+    #AethereAbout-{{ section.id }} .aethere-about__link-motion {
       transition: none;
+    }
+
+    #AethereAbout-{{ section.id }} a.aethere-about__link:hover::after,
+    #AethereAbout-{{ section.id }} a.aethere-about__link:hover .aethere-about__link-motion > span {
+      animation: none;
+    }
+
+    #AethereAbout-{{ section.id }} a.aethere-about__link:hover .aethere-about__link-label {
+      opacity: 1;
+      transform: none;
+    }
+
+    #AethereAbout-{{ section.id }} a.aethere-about__link:hover .aethere-about__link-motion {
+      opacity: 0;
     }
   }
 

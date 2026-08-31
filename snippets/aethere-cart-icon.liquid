@@ -26,7 +26,17 @@
   <span class="aethere-cart__close-line"></span>
 </span>
 <span class="aethere-cart__label" aria-hidden="true">
-  <span class="aethere-cart__label-cart">{{ 'templates.cart.cart' | t }} ({{ cart.item_count }})</span>
-  <span class="aethere-cart__label-close">{{ 'accessibility.close' | t }}</span>
+  <span
+    class="aethere-cart__label-cart"
+    data-aethere-label="{{ 'templates.cart.cart' | t | escape }} ({{ cart.item_count }})"
+  >
+    {{- 'templates.cart.cart' | t }} ({{ cart.item_count }})
+  </span>
+  <span
+    class="aethere-cart__label-close"
+    data-aethere-label="{{ 'accessibility.close' | t | escape }}"
+  >
+    {{- 'accessibility.close' | t -}}
+  </span>
 </span>
 <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>

@@ -239,7 +239,63 @@
     display: block;
     grid-area: 1 / 1;
     height: auto;
+    position: relative;
     transition: opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .aethere-header .aethere-menu-label > span::after,
+  .aethere-header .aethere-cart__label > span::after {
+    color: currentColor;
+    content: attr(data-aethere-label);
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    text-shadow:
+      -1px 0 0 rgba(0, 0, 0, 0.24),
+      1px 0 0 rgba(0, 0, 0, 0.14);
+  }
+
+  .aethere-header .aethere-menu-toggle,
+  .aethere-header .aethere-cart__icon {
+    transition: transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .aethere-header .header__icon--menu:hover .aethere-menu-label > span::after,
+    .aethere-header .header__icon--cart:hover .aethere-cart__label > span::after {
+      animation: aethere-header-label-echo 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .aethere-header .header__icon--menu:hover .aethere-menu-toggle {
+      transform: translateX(2px);
+    }
+
+    .aethere-header .header__icon--cart:hover .aethere-cart__icon {
+      transform: translateX(-2px);
+    }
+  }
+
+  @keyframes aethere-header-label-echo {
+    0% {
+      filter: blur(0);
+      opacity: 0;
+      transform: translateX(0) scaleX(1);
+    }
+    34% {
+      filter: blur(0.35px);
+      opacity: 0.48;
+      transform: translateX(2px) scaleX(1.018);
+    }
+    68% {
+      filter: blur(0);
+      opacity: 0.2;
+      transform: translateX(-1px) scaleX(0.995);
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(0) scaleX(1);
+    }
   }
 
   .aethere-menu-label__close {
@@ -378,6 +434,7 @@
     display: block;
     grid-area: 1 / 1;
     height: auto;
+    position: relative;
     transition: opacity 220ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -729,6 +786,11 @@
     .aethere-menu-backdrop,
     .aethere-header menu-drawer > details > summary::before {
       transition: none;
+    }
+
+    .aethere-header .aethere-menu-label > span::after,
+    .aethere-header .aethere-cart__label > span::after {
+      animation: none !important;
     }
   }
 

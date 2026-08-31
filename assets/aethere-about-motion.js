@@ -2,6 +2,15 @@
   const SECTION_SELECTOR = '[data-aethere-about]';
   const desktopPointer = window.matchMedia('(min-width: 990px) and (hover: hover) and (pointer: fine)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const linkPositions = [
+    [-8, 4],
+    [6, -5],
+    [-5, 7],
+    [8, -4],
+    [-7, -6],
+    [5, 6],
+    [9, -4],
+  ];
 
   const prepareHeading = (heading) => {
     if (!heading || heading.dataset.aethereMotionReady === 'true') return;
@@ -41,6 +50,33 @@
     heading.dataset.aethereMotionReady = 'true';
   };
 
+  const prepareLink = (link) => {
+    if (!link || link.dataset.aethereMotionReady === 'true') return;
+    const label = link.textContent.trim();
+    if (!label) return;
+
+    const visibleLabel = document.createElement('span');
+    visibleLabel.className = 'aethere-about__link-label';
+    visibleLabel.textContent = label;
+
+    const motionLabel = document.createElement('span');
+    motionLabel.className = 'aethere-about__link-motion';
+    motionLabel.setAttribute('aria-hidden', 'true');
+
+    Array.from(label).forEach((letter, index) => {
+      const span = document.createElement('span');
+      const position = linkPositions[index % linkPositions.length];
+      span.textContent = letter === ' ' ? '\u00a0' : letter;
+      span.style.setProperty('--about-link-index', index);
+      span.style.setProperty('--about-link-x', `${position[0]}px`);
+      span.style.setProperty('--about-link-y', `${position[1]}px`);
+      motionLabel.appendChild(span);
+    });
+
+    link.replaceChildren(visibleLabel, motionLabel);
+    link.dataset.aethereMotionReady = 'true';
+  };
+
   const initializeAbout = (root = document) => {
     const sections = root.matches?.(SECTION_SELECTOR)
       ? [root]
@@ -49,6 +85,7 @@
     sections.forEach((section) => {
       section._aethereAboutCleanup?.();
       prepareHeading(section.querySelector('.aethere-about__heading'));
+      prepareLink(section.querySelector('a.aethere-about__link'));
       section.classList.add('is-motion-ready');
 
       const art = section.querySelector('.aethere-about__art');
